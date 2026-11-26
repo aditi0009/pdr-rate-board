@@ -104,22 +104,19 @@ button[disabled]{opacity:.5;cursor:default}
 .adv-q fieldset{border:0;margin:0 0 22px;padding:0;min-width:0}
 .adv-q legend{font-weight:600;font-size:15px;padding:0;margin-bottom:2px;text-wrap:balance}
 .adv-q .hint{font-size:13px;color:var(--fg-2);margin:0 0 8px;text-wrap:pretty}
-.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.opt{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);cursor:pointer;font-size:14px;line-height:1.3;transition-property:border-color,background-color;transition-duration:120ms}
-.opt:hover{border-color:var(--fg-2)}
-.opt:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
-.opt:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
-.opt input{margin:0;accent-color:var(--accent)}
+.adv-q label.full{display:block;font-weight:600;font-size:15px;margin:0 0 16px}
+.adv-q label.full textarea,.adv-q label.full input{margin-top:6px;font-weight:400}
+.adv-q label.full .hint{display:block;font-weight:400}
+.adv-q h2.sub,.adv-r h2.sub{font-size:15px;margin:20px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:36px;padding:6px 12px;border-radius:999px;font-size:13.5px;font-weight:400;line-height:1.3;text-align:left}
+.chip:hover{border-color:var(--fg-2)}
+.chip[aria-pressed=true],.chip.on{border-color:var(--accent);background:var(--accent-soft)}
+.chip .from{color:var(--fg-2);font-size:12.5px}
+.chip .x{color:var(--fg-2)}
 .adv-r h2{margin-top:0}
-.gaps{font-size:13.5px;margin:4px 0 2px;text-wrap:pretty}
-.grp-h{font-size:13px;font-weight:600;color:var(--fg-2);margin:12px 0 4px;padding-top:8px;border-top:1px solid var(--line)}
-.rank{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
-.rk{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
-.rk.top{border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
-.rk-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.rk-h b{font-size:16px}
-.rk-h .score{margin-left:auto;font-size:13px;color:var(--fg-2);font-variant-numeric:tabular-nums}
-.rk .tagline{font-size:13px;color:var(--fg-2);margin:2px 0 6px}
+.need{margin:16px 0 0;padding-top:10px;border-top:1px solid var(--line)}
+.need h3{font-size:15px;margin:0 0 6px}
 .why{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:14px}
 .why>li{display:grid;grid-template-columns:1.3em 1fr;gap:4px}
 .mk{font-family:var(--mono);font-weight:500;text-align:center}
@@ -135,8 +132,17 @@ button[disabled]{opacity:.5;cursor:default}
 .mx thead th{font-weight:600;background:var(--surface);position:sticky;top:0}
 .mx tbody th{font-weight:500;position:sticky;left:0;background:var(--bg);min-width:200px}
 .mx td span.mk{display:inline-block;width:1.2em}
-.code{border-top:1px solid var(--line);margin-top:30px;padding-top:6px}
-.code h2{font-size:20px;margin:16px 0 2px}
+.code{border-top:1px solid var(--line);padding:10px 0}
+.code>summary,.r07>summary{cursor:pointer}
+.code>summary h2{display:inline;font-size:20px;margin:0}
+.code .tg{display:block;font-size:14.5px;font-weight:400;color:var(--fg-2);margin-top:2px}
+.r07{border-top:1px solid var(--line)}
+.r07>summary{font-weight:600;padding:8px 0}
+.r07 .mx{min-width:900px;font-size:13px;margin-bottom:12px}
+.r07 .mx thead th:first-child{width:24%}
+.r07 .mx td,.r07 .mx thead th:not(:first-child){text-align:center}
+.r07 .mx thead .sub{display:block;font-weight:400;font-size:11.5px;color:var(--fg-2)}
+.r07>.ev{margin:0 0 14px}
 .code .links{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin:6px 0 12px}
 .code .kv{grid-template-columns:180px minmax(0,1fr);gap:6px 16px}
 .caps{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px;font-size:14.5px;max-width:80ch}
@@ -150,7 +156,7 @@ button[disabled]{opacity:.5;cursor:default}
 .jump{display:none}
 .adv-r:focus{outline:none}
 @media (max-width:860px){.adv{grid-template-columns:1fr}.jump{display:inline-block}}
-@media (max-width:520px){.opts{grid-template-columns:1fr}.code .kv{grid-template-columns:1fr}.code .kv dt{margin-top:6px}}
+@media (max-width:520px){.code .kv{grid-template-columns:1fr}.code .kv dt{margin-top:6px}}
 @media (max-width:720px){.row-b,.form,.grid2{grid-template-columns:1fr}.row-h{grid-template-columns:auto 1fr}.right{grid-column:2;align-items:flex-start;text-align:left}.arr{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.toast{transition:none}}
 </style>
@@ -162,7 +168,7 @@ button[disabled]{opacity:.5;cursor:default}
     <a href="#submit" data-v="submit">Report a rate</a>
     <a href="#discussion" data-v="discussion">Discussion</a>
     <a href="#groups" data-v="groups">Groups</a>
-    <a href="#advisor" data-v="advisor">Choose a code</a>
+    <a href="#advisor" data-v="advisor">Find a code</a>
     <a href="#codes" data-v="codes">Codes</a>
     <a href="#about" data-v="about">How it works</a>
   </nav>
@@ -253,10 +259,10 @@ button[disabled]{opacity:.5;cursor:default}
 
 <!-- ================= ADVISOR ================= -->
 <section id="v-advisor" hidden>
-  <h1>Which PDR code fits your object?</h1>
-  <p class="lead">Answer what you know; the ranking updates as you go. Every reason shown comes from a published paper, official documentation or the code's repository, with the quoted passage one click away. Where our sources say nothing, the advisor says "not documented" rather than guessing.</p>
+  <h1>Describe what you want to model</h1>
+  <p class="lead">Write your problem in your own words. The page picks out the topics it recognises and shows, for each one, what every code's papers, documentation and source code state, with the quoted passage one click away. Codes are listed alphabetically and never ranked; where our sources say nothing, it says "not documented" rather than guessing.</p>
   <div class="adv">
-    <form class="adv-q" id="adv-form" aria-label="Describe your object"></form>
+    <form class="adv-q" id="adv-form" aria-label="Describe your problem"></form>
     <div class="adv-r" id="adv-out" tabindex="-1"></div>
     <div class="sr" role="status" id="adv-status"></div>
   </div>
@@ -264,14 +270,17 @@ button[disabled]{opacity:.5;cursor:default}
 
 <!-- ================= CODES ================= -->
 <section id="v-codes" hidden>
-  <h1>The codes, side by side</h1>
+  <h1>The codes</h1>
   <p class="lead">What each code assumes and what it can do, as stated by its own papers and documentation and, where the source is public, by the code itself at a pinned version. Open any claim to read the passage it rests on. Gaps mean our sources are silent, not that the code cannot do it: check the official documentation linked under each code.</p>
+  <h2>Capabilities at a glance (reference)</h2>
   <div class="legend" id="mx-legend"></div>
   <div class="wide"><table class="mx" id="mx"></table></div>
+  <h2 id="r07">Detailed capabilities (Röllig et al. 2007 table)</h2>
+  <p class="note">The rows of the appendix table in the PDR code comparison of Röllig et al. (2007). Columns marked “2007 table” copy what the code authors reported then for the 2006–07 versions: ● means the table ticks the entry, an empty cell means it does not. Columns marked “our sources” are answered by us from each code’s current papers, documentation and source code at the pinned commits: ● yes, ◐ partly or optional, ○ no, – not documented. Open “Sources” under a section to read the passage behind each answer.</p>
+  <div id="r07-table"></div>
+  <h2>Each code in detail</h2>
+  <p class="note">Open a code to see its facts, its sourced claims and the passages behind them.</p>
   <div id="code-list"></div>
-  <h2 id="tbd">Codes still to add</h2>
-  <p class="note">The other participants in the Röllig et al. (2007) PDR code comparison (Table 2). They are not on the board yet: no claims, no advisor ranking.</p>
-  <ul id="tbd-list"></ul>
   <h2 id="sources">Sources</h2>
   <p class="note">Retrieved 16 November 2026 from the arXiv API, the official websites and the repositories at the commits given.</p>
   <ol class="srcs" id="src-list"></ol>
@@ -312,7 +321,9 @@ button[disabled]{opacity:.5;cursor:default}
      v: yes | partial | no. Retrieved 2026-11-16. A claim may also carry code: {s, q}, a second piece of
      evidence quoted from the code itself at a pinned commit (sources with kind "code").
      Every source describes one version of a code. When a paper and a newer commit differ, record both
-     with their version; never call the older one wrong. -->
+     with their version; never call the older one wrong.
+     vocab: search help for the guide (chip label, group, terms looked for in the user's description).
+     It is vocabulary, not a claim, so it needs no source. The guide never ranks codes. -->
 <script type="application/json" id="pdr-kb">
 {
  "caps": {
@@ -535,6 +546,575 @@ button[disabled]{opacity:.5;cursor:default}
   "codeuc_uv": {
    "cite": "UCLCHEM code at commit 479df67 (2026-11-05), src/fortran_src/chemistry.f90 lines 332–332 — uclchem/UCLCHEM repository",
    "url": "https://github.com/uclchem/UCLCHEM/blob/479df67c5ee03ec165863f21d08452a27b0e6d81/src/fortran_src/chemistry.f90#L332-L332",
+   "kind": "code"
+  },
+  "joss3d": {
+   "cite": "Bisbas, Zhu, Gaches, Jiang, Tang & Zhang, “Modelling photodissociation regions with the 3D-PDR code”, JOSS paper draft dated June 2026, paper/paper.md at commit 4488e11 — itamos-ism/3D-PDR repository",
+   "url": "https://github.com/itamos-ism/3D-PDR/blob/4488e11c016a1d9c2f376a7797365f95b0c2f89d/paper/paper.md"
+  },
+  "bell06": {
+   "cite": "Bell, Roueff, Viti & Williams 2006, MNRAS 371, 1865 — “Molecular line intensities as measures of cloud masses – I. Sensitivity of CO emissions to physical parameter variations”",
+   "url": "https://arxiv.org/abs/astro-ph/0607428",
+   "doi": "10.1111/j.1365-2966.2006.10817.x"
+  },
+  "bell05": {
+   "cite": "Bell, Viti, Williams, Crawford & Price 2005, MNRAS 357, 961 — “The chemistry of transient microstructure in the diffuse interstellar medium”",
+   "url": "https://arxiv.org/abs/astro-ph/0412291",
+   "doi": "10.1111/j.1365-2966.2005.08693.x"
+  },
+  "c3d_params_dat_50": {
+   "cite": "3D-PDR code at commit 4488e11 (2026-11-04), params.dat lines 50–53 — itamos-ism/3D-PDR repository",
+   "url": "https://github.com/itamos-ism/3D-PDR/blob/4488e11c016a1d9c2f376a7797365f95b0c2f89d/params.dat#L50-L53",
+   "kind": "code"
+  },
+  "c3d_input_parameters_f90_104": {
+   "cite": "3D-PDR code at commit 4488e11 (2026-11-04), src/input_parameters.F90 lines 104–104 — itamos-ism/3D-PDR repository",
+   "url": "https://github.com/itamos-ism/3D-PDR/blob/4488e11c016a1d9c2f376a7797365f95b0c2f89d/src/input_parameters.F90#L104-L104",
+   "kind": "code"
+  },
+  "c3d_uvfield_f90_91": {
+   "cite": "3D-PDR code at commit 4488e11 (2026-11-04), src/UVfield.F90 lines 91–91 — itamos-ism/3D-PDR repository",
+   "url": "https://github.com/itamos-ism/3D-PDR/blob/4488e11c016a1d9c2f376a7797365f95b0c2f89d/src/UVfield.F90#L91-L91",
+   "kind": "code"
+  },
+  "c3d_uvfield_f90_89": {
+   "cite": "3D-PDR code at commit 4488e11 (2026-11-04), src/UVfield.F90 lines 89–89 — itamos-ism/3D-PDR repository",
+   "url": "https://github.com/itamos-ism/3D-PDR/blob/4488e11c016a1d9c2f376a7797365f95b0c2f89d/src/UVfield.F90#L89-L89",
+   "kind": "code"
+  },
+  "c3d_input_parameters_f90_41": {
+   "cite": "3D-PDR code at commit 4488e11 (2026-11-04), src/input_parameters.F90 lines 41–41 — itamos-ism/3D-PDR repository",
+   "url": "https://github.com/itamos-ism/3D-PDR/blob/4488e11c016a1d9c2f376a7797365f95b0c2f89d/src/input_parameters.F90#L41-L41",
+   "kind": "code"
+  },
+  "c3d_params_dat_11": {
+   "cite": "3D-PDR code at commit 4488e11 (2026-11-04), params.dat lines 11–11 — itamos-ism/3D-PDR repository",
+   "url": "https://github.com/itamos-ism/3D-PDR/blob/4488e11c016a1d9c2f376a7797365f95b0c2f89d/params.dat#L11-L11",
+   "kind": "code"
+  },
+  "c3d_config_mk_50": {
+   "cite": "3D-PDR code at commit 4488e11 (2026-11-04), src/config.mk lines 50–53 — itamos-ism/3D-PDR repository",
+   "url": "https://github.com/itamos-ism/3D-PDR/blob/4488e11c016a1d9c2f376a7797365f95b0c2f89d/src/config.mk#L50-L53",
+   "kind": "code"
+  },
+  "c3d_config_mk_57": {
+   "cite": "3D-PDR code at commit 4488e11 (2026-11-04), src/config.mk lines 57–58 — itamos-ism/3D-PDR repository",
+   "url": "https://github.com/itamos-ism/3D-PDR/blob/4488e11c016a1d9c2f376a7797365f95b0c2f89d/src/config.mk#L57-L58",
+   "kind": "code"
+  },
+  "c3d_config_mk_18": {
+   "cite": "3D-PDR code at commit 4488e11 (2026-11-04), src/config.mk lines 18–20 — itamos-ism/3D-PDR repository",
+   "url": "https://github.com/itamos-ism/3D-PDR/blob/4488e11c016a1d9c2f376a7797365f95b0c2f89d/src/config.mk#L18-L20",
+   "kind": "code"
+  },
+  "c3d_species_full_d_8": {
+   "cite": "3D-PDR code at commit 4488e11 (2026-11-04), chemfiles/species_full.d lines 8–8 — itamos-ism/3D-PDR repository",
+   "url": "https://github.com/itamos-ism/3D-PDR/blob/4488e11c016a1d9c2f376a7797365f95b0c2f89d/chemfiles/species_full.d#L8-L8",
+   "kind": "code"
+  },
+  "c3d_calc_reac_rates_f90_550": {
+   "cite": "3D-PDR code at commit 4488e11 (2026-11-04), src/calc_reac_rates.F90 lines 550–550 — itamos-ism/3D-PDR repository",
+   "url": "https://github.com/itamos-ism/3D-PDR/blob/4488e11c016a1d9c2f376a7797365f95b0c2f89d/src/calc_reac_rates.F90#L550-L550",
+   "kind": "code"
+  },
+  "c3d_config_mk_39": {
+   "cite": "3D-PDR code at commit 4488e11 (2026-11-04), src/config.mk lines 39–41 — itamos-ism/3D-PDR repository",
+   "url": "https://github.com/itamos-ism/3D-PDR/blob/4488e11c016a1d9c2f376a7797365f95b0c2f89d/src/config.mk#L39-L41",
+   "kind": "code"
+  },
+  "c3d_calc_reac_rates_f90_627": {
+   "cite": "3D-PDR code at commit 4488e11 (2026-11-04), src/calc_reac_rates.F90 lines 627–627 — itamos-ism/3D-PDR repository",
+   "url": "https://github.com/itamos-ism/3D-PDR/blob/4488e11c016a1d9c2f376a7797365f95b0c2f89d/src/calc_reac_rates.F90#L627-L627",
+   "kind": "code"
+  },
+  "c3d_calc_reac_rates_f90_221": {
+   "cite": "3D-PDR code at commit 4488e11 (2026-11-04), src/calc_reac_rates.F90 lines 221–222 — itamos-ism/3D-PDR repository",
+   "url": "https://github.com/itamos-ism/3D-PDR/blob/4488e11c016a1d9c2f376a7797365f95b0c2f89d/src/calc_reac_rates.F90#L221-L222",
+   "kind": "code"
+  },
+  "c3d_calc_reac_rates_f90_618": {
+   "cite": "3D-PDR code at commit 4488e11 (2026-11-04), src/calc_reac_rates.F90 lines 618–618 — itamos-ism/3D-PDR repository",
+   "url": "https://github.com/itamos-ism/3D-PDR/blob/4488e11c016a1d9c2f376a7797365f95b0c2f89d/src/calc_reac_rates.F90#L618-L618",
+   "kind": "code"
+  },
+  "c3d_calc_reac_rates_f90_597": {
+   "cite": "3D-PDR code at commit 4488e11 (2026-11-04), src/calc_reac_rates.F90 lines 597–597 — itamos-ism/3D-PDR repository",
+   "url": "https://github.com/itamos-ism/3D-PDR/blob/4488e11c016a1d9c2f376a7797365f95b0c2f89d/src/calc_reac_rates.F90#L597-L597",
+   "kind": "code"
+  },
+  "c3d_calc_reac_rates_f90_580": {
+   "cite": "3D-PDR code at commit 4488e11 (2026-11-04), src/calc_reac_rates.F90 lines 580–580 — itamos-ism/3D-PDR repository",
+   "url": "https://github.com/itamos-ism/3D-PDR/blob/4488e11c016a1d9c2f376a7797365f95b0c2f89d/src/calc_reac_rates.F90#L580-L580",
+   "kind": "code"
+  },
+  "c3d_params_dat_13": {
+   "cite": "3D-PDR code at commit 4488e11 (2026-11-04), params.dat lines 13–13 — itamos-ism/3D-PDR repository",
+   "url": "https://github.com/itamos-ism/3D-PDR/blob/4488e11c016a1d9c2f376a7797365f95b0c2f89d/params.dat#L13-L13",
+   "kind": "code"
+  },
+  "c3d_config_mk_23": {
+   "cite": "3D-PDR code at commit 4488e11 (2026-11-04), src/config.mk lines 23–24 — itamos-ism/3D-PDR repository",
+   "url": "https://github.com/itamos-ism/3D-PDR/blob/4488e11c016a1d9c2f376a7797365f95b0c2f89d/src/config.mk#L23-L24",
+   "kind": "code"
+  },
+  "c3d_heatingfunctions_f90_256": {
+   "cite": "3D-PDR code at commit 4488e11 (2026-11-04), src/heatingfunctions.F90 lines 256–256 — itamos-ism/3D-PDR repository",
+   "url": "https://github.com/itamos-ism/3D-PDR/blob/4488e11c016a1d9c2f376a7797365f95b0c2f89d/src/heatingfunctions.F90#L256-L256",
+   "kind": "code"
+  },
+  "c3d_oh_dat_2": {
+   "cite": "3D-PDR code at commit 4488e11 (2026-11-04), chemfiles/oh.dat lines 2–2 — itamos-ism/3D-PDR repository",
+   "url": "https://github.com/itamos-ism/3D-PDR/blob/4488e11c016a1d9c2f376a7797365f95b0c2f89d/chemfiles/oh.dat#L2-L2",
+   "kind": "code"
+  },
+  "c3d_16o_dat_11": {
+   "cite": "3D-PDR code at commit 4488e11 (2026-11-04), chemfiles/16o.dat lines 11–11 — itamos-ism/3D-PDR repository",
+   "url": "https://github.com/itamos-ism/3D-PDR/blob/4488e11c016a1d9c2f376a7797365f95b0c2f89d/chemfiles/16o.dat#L11-L11",
+   "kind": "code"
+  },
+  "c3d_heatingfunctions_f90_187": {
+   "cite": "3D-PDR code at commit 4488e11 (2026-11-04), src/heatingfunctions.F90 lines 187–190 — itamos-ism/3D-PDR repository",
+   "url": "https://github.com/itamos-ism/3D-PDR/blob/4488e11c016a1d9c2f376a7797365f95b0c2f89d/src/heatingfunctions.F90#L187-L190",
+   "kind": "code"
+  },
+  "c3d_heatingfunctions_f90_178": {
+   "cite": "3D-PDR code at commit 4488e11 (2026-11-04), src/heatingfunctions.F90 lines 178–180 — itamos-ism/3D-PDR repository",
+   "url": "https://github.com/itamos-ism/3D-PDR/blob/4488e11c016a1d9c2f376a7797365f95b0c2f89d/src/heatingfunctions.F90#L178-L180",
+   "kind": "code"
+  },
+  "c3d_heatingfunctions_f90_168": {
+   "cite": "3D-PDR code at commit 4488e11 (2026-11-04), src/heatingfunctions.F90 lines 168–170 — itamos-ism/3D-PDR repository",
+   "url": "https://github.com/itamos-ism/3D-PDR/blob/4488e11c016a1d9c2f376a7797365f95b0c2f89d/src/heatingfunctions.F90#L168-L170",
+   "kind": "code"
+  },
+  "c3d_heatingfunctions_f90_201": {
+   "cite": "3D-PDR code at commit 4488e11 (2026-11-04), src/heatingfunctions.F90 lines 201–203 — itamos-ism/3D-PDR repository",
+   "url": "https://github.com/itamos-ism/3D-PDR/blob/4488e11c016a1d9c2f376a7797365f95b0c2f89d/src/heatingfunctions.F90#L201-L203",
+   "kind": "code"
+  },
+  "c3d_heatingfunctions_f90_108": {
+   "cite": "3D-PDR code at commit 4488e11 (2026-11-04), src/heatingfunctions.F90 lines 108–112 — itamos-ism/3D-PDR repository",
+   "url": "https://github.com/itamos-ism/3D-PDR/blob/4488e11c016a1d9c2f376a7797365f95b0c2f89d/src/heatingfunctions.F90#L108-L112",
+   "kind": "code"
+  },
+  "c3d_heatingfunctions_f90_331": {
+   "cite": "3D-PDR code at commit 4488e11 (2026-11-04), src/heatingfunctions.F90 lines 331–331 — itamos-ism/3D-PDR repository",
+   "url": "https://github.com/itamos-ism/3D-PDR/blob/4488e11c016a1d9c2f376a7797365f95b0c2f89d/src/heatingfunctions.F90#L331-L331",
+   "kind": "code"
+  },
+  "c3d_heatingfunctions_f90_160": {
+   "cite": "3D-PDR code at commit 4488e11 (2026-11-04), src/heatingfunctions.F90 lines 160–162 — itamos-ism/3D-PDR repository",
+   "url": "https://github.com/itamos-ism/3D-PDR/blob/4488e11c016a1d9c2f376a7797365f95b0c2f89d/src/heatingfunctions.F90#L160-L162",
+   "kind": "code"
+  },
+  "c3d_heatingfunctions_f90_244": {
+   "cite": "3D-PDR code at commit 4488e11 (2026-11-04), src/heatingfunctions.F90 lines 244–246 — itamos-ism/3D-PDR repository",
+   "url": "https://github.com/itamos-ism/3D-PDR/blob/4488e11c016a1d9c2f376a7797365f95b0c2f89d/src/heatingfunctions.F90#L244-L246",
+   "kind": "code"
+  },
+  "c3d_heatingfunctions_f90_214": {
+   "cite": "3D-PDR code at commit 4488e11 (2026-11-04), src/heatingfunctions.F90 lines 214–214 — itamos-ism/3D-PDR repository",
+   "url": "https://github.com/itamos-ism/3D-PDR/blob/4488e11c016a1d9c2f376a7797365f95b0c2f89d/src/heatingfunctions.F90#L214-L214",
+   "kind": "code"
+  },
+  "c3d_heatingfunctions_f90_228": {
+   "cite": "3D-PDR code at commit 4488e11 (2026-11-04), src/heatingfunctions.F90 lines 228–228 — itamos-ism/3D-PDR repository",
+   "url": "https://github.com/itamos-ism/3D-PDR/blob/4488e11c016a1d9c2f376a7797365f95b0c2f89d/src/heatingfunctions.F90#L228-L228",
+   "kind": "code"
+  },
+  "c3d_uvfield_f90_95": {
+   "cite": "3D-PDR code at commit 4488e11 (2026-11-04), src/UVfield.F90 lines 95–95 — itamos-ism/3D-PDR repository",
+   "url": "https://github.com/itamos-ism/3D-PDR/blob/4488e11c016a1d9c2f376a7797365f95b0c2f89d/src/UVfield.F90#L95-L95",
+   "kind": "code"
+  },
+  "c3d_config_mk_30": {
+   "cite": "3D-PDR code at commit 4488e11 (2026-11-04), src/config.mk lines 30–31 — itamos-ism/3D-PDR repository",
+   "url": "https://github.com/itamos-ism/3D-PDR/blob/4488e11c016a1d9c2f376a7797365f95b0c2f89d/src/config.mk#L30-L31",
+   "kind": "code"
+  },
+  "c3d_shield_f90_432": {
+   "cite": "3D-PDR code at commit 4488e11 (2026-11-04), src/shield.F90 lines 432–435 — itamos-ism/3D-PDR repository",
+   "url": "https://github.com/itamos-ism/3D-PDR/blob/4488e11c016a1d9c2f376a7797365f95b0c2f89d/src/shield.F90#L432-L435",
+   "kind": "code"
+  },
+  "c3d_shield_f90_17": {
+   "cite": "3D-PDR code at commit 4488e11 (2026-11-04), src/shield.F90 lines 17–20 — itamos-ism/3D-PDR repository",
+   "url": "https://github.com/itamos-ism/3D-PDR/blob/4488e11c016a1d9c2f376a7797365f95b0c2f89d/src/shield.F90#L17-L20",
+   "kind": "code"
+  },
+  "c3d_shield_f90_104": {
+   "cite": "3D-PDR code at commit 4488e11 (2026-11-04), src/shield.F90 lines 104–104 — itamos-ism/3D-PDR repository",
+   "url": "https://github.com/itamos-ism/3D-PDR/blob/4488e11c016a1d9c2f376a7797365f95b0c2f89d/src/shield.F90#L104-L104",
+   "kind": "code"
+  },
+  "c3d_coolingfunctions_f90_67": {
+   "cite": "3D-PDR code at commit 4488e11 (2026-11-04), src/coolingfunctions.F90 lines 67–67 — itamos-ism/3D-PDR repository",
+   "url": "https://github.com/itamos-ism/3D-PDR/blob/4488e11c016a1d9c2f376a7797365f95b0c2f89d/src/coolingfunctions.F90#L67-L67",
+   "kind": "code"
+  },
+  "c3d_escape_probability_f90_93": {
+   "cite": "3D-PDR code at commit 4488e11 (2026-11-04), src/escape_probability.F90 lines 93–94 — itamos-ism/3D-PDR repository",
+   "url": "https://github.com/itamos-ism/3D-PDR/blob/4488e11c016a1d9c2f376a7797365f95b0c2f89d/src/escape_probability.F90#L93-L94",
+   "kind": "code"
+  },
+  "c3d_hco_dat_2": {
+   "cite": "3D-PDR code at commit 4488e11 (2026-11-04), chemfiles/hco+.dat lines 2–2 — itamos-ism/3D-PDR repository",
+   "url": "https://github.com/itamos-ism/3D-PDR/blob/4488e11c016a1d9c2f376a7797365f95b0c2f89d/chemfiles/hco+.dat#L2-L2",
+   "kind": "code"
+  },
+  "c3d_writeoutputs_f90_14": {
+   "cite": "3D-PDR code at commit 4488e11 (2026-11-04), RT-tool/writeoutputs.F90 lines 14–14 — itamos-ism/3D-PDR repository",
+   "url": "https://github.com/itamos-ism/3D-PDR/blob/4488e11c016a1d9c2f376a7797365f95b0c2f89d/RT-tool/writeoutputs.F90#L14-L14",
+   "kind": "code"
+  },
+  "c3d_opticaldepth_f90_13": {
+   "cite": "3D-PDR code at commit 4488e11 (2026-11-04), RT-tool/opticaldepth.F90 lines 13–15 — itamos-ism/3D-PDR repository",
+   "url": "https://github.com/itamos-ism/3D-PDR/blob/4488e11c016a1d9c2f376a7797365f95b0c2f89d/RT-tool/opticaldepth.F90#L13-L15",
+   "kind": "code"
+  },
+  "c3d_writeoutputs_f90_50": {
+   "cite": "3D-PDR code at commit 4488e11 (2026-11-04), RT-tool/writeoutputs.F90 lines 50–50 — itamos-ism/3D-PDR repository",
+   "url": "https://github.com/itamos-ism/3D-PDR/blob/4488e11c016a1d9c2f376a7797365f95b0c2f89d/RT-tool/writeoutputs.F90#L50-L50",
+   "kind": "code"
+  },
+  "c3d_config_mk_48": {
+   "cite": "3D-PDR code at commit 4488e11 (2026-11-04), src/config.mk lines 48–48 — itamos-ism/3D-PDR repository",
+   "url": "https://github.com/itamos-ism/3D-PDR/blob/4488e11c016a1d9c2f376a7797365f95b0c2f89d/src/config.mk#L48-L48",
+   "kind": "code"
+  },
+  "c3d_12co_dat_95": {
+   "cite": "3D-PDR code at commit 4488e11 (2026-11-04), chemfiles/12co.dat lines 95–95 — itamos-ism/3D-PDR repository",
+   "url": "https://github.com/itamos-ism/3D-PDR/blob/4488e11c016a1d9c2f376a7797365f95b0c2f89d/chemfiles/12co.dat#L95-L95",
+   "kind": "code"
+  },
+  "c3d_12c_dat_28": {
+   "cite": "3D-PDR code at commit 4488e11 (2026-11-04), chemfiles/12c+.dat lines 28–28 — itamos-ism/3D-PDR repository",
+   "url": "https://github.com/itamos-ism/3D-PDR/blob/4488e11c016a1d9c2f376a7797365f95b0c2f89d/chemfiles/12c+.dat#L28-L28",
+   "kind": "code"
+  },
+  "c3d_12c_dat_66": {
+   "cite": "3D-PDR code at commit 4488e11 (2026-11-04), chemfiles/12c+.dat lines 66–66 — itamos-ism/3D-PDR repository",
+   "url": "https://github.com/itamos-ism/3D-PDR/blob/4488e11c016a1d9c2f376a7797365f95b0c2f89d/chemfiles/12c+.dat#L66-L66",
+   "kind": "code"
+  },
+  "c3d_12c_dat_85": {
+   "cite": "3D-PDR code at commit 4488e11 (2026-11-04), chemfiles/12c+.dat lines 85–85 — itamos-ism/3D-PDR repository",
+   "url": "https://github.com/itamos-ism/3D-PDR/blob/4488e11c016a1d9c2f376a7797365f95b0c2f89d/chemfiles/12c+.dat#L85-L85",
+   "kind": "code"
+  },
+  "c3d_12c_dat_26": {
+   "cite": "3D-PDR code at commit 4488e11 (2026-11-04), chemfiles/12c.dat lines 26–26 — itamos-ism/3D-PDR repository",
+   "url": "https://github.com/itamos-ism/3D-PDR/blob/4488e11c016a1d9c2f376a7797365f95b0c2f89d/chemfiles/12c.dat#L26-L26",
+   "kind": "code"
+  },
+  "c3d_12c_dat_64": {
+   "cite": "3D-PDR code at commit 4488e11 (2026-11-04), chemfiles/12c.dat lines 64–64 — itamos-ism/3D-PDR repository",
+   "url": "https://github.com/itamos-ism/3D-PDR/blob/4488e11c016a1d9c2f376a7797365f95b0c2f89d/chemfiles/12c.dat#L64-L64",
+   "kind": "code"
+  },
+  "c3d_12c_dat_83": {
+   "cite": "3D-PDR code at commit 4488e11 (2026-11-04), chemfiles/12c.dat lines 83–83 — itamos-ism/3D-PDR repository",
+   "url": "https://github.com/itamos-ism/3D-PDR/blob/4488e11c016a1d9c2f376a7797365f95b0c2f89d/chemfiles/12c.dat#L83-L83",
+   "kind": "code"
+  },
+  "c3d_12c_dat_102": {
+   "cite": "3D-PDR code at commit 4488e11 (2026-11-04), chemfiles/12c.dat lines 102–102 — itamos-ism/3D-PDR repository",
+   "url": "https://github.com/itamos-ism/3D-PDR/blob/4488e11c016a1d9c2f376a7797365f95b0c2f89d/chemfiles/12c.dat#L102-L102",
+   "kind": "code"
+  },
+  "c3d_16o_dat_26": {
+   "cite": "3D-PDR code at commit 4488e11 (2026-11-04), chemfiles/16o.dat lines 26–26 — itamos-ism/3D-PDR repository",
+   "url": "https://github.com/itamos-ism/3D-PDR/blob/4488e11c016a1d9c2f376a7797365f95b0c2f89d/chemfiles/16o.dat#L26-L26",
+   "kind": "code"
+  },
+  "c3d_16o_dat_64": {
+   "cite": "3D-PDR code at commit 4488e11 (2026-11-04), chemfiles/16o.dat lines 64–64 — itamos-ism/3D-PDR repository",
+   "url": "https://github.com/itamos-ism/3D-PDR/blob/4488e11c016a1d9c2f376a7797365f95b0c2f89d/chemfiles/16o.dat#L64-L64",
+   "kind": "code"
+  },
+  "c3d_16o_dat_83": {
+   "cite": "3D-PDR code at commit 4488e11 (2026-11-04), chemfiles/16o.dat lines 83–83 — itamos-ism/3D-PDR repository",
+   "url": "https://github.com/itamos-ism/3D-PDR/blob/4488e11c016a1d9c2f376a7797365f95b0c2f89d/chemfiles/16o.dat#L83-L83",
+   "kind": "code"
+  },
+  "c3d_16o_dat_102": {
+   "cite": "3D-PDR code at commit 4488e11 (2026-11-04), chemfiles/16o.dat lines 102–102 — itamos-ism/3D-PDR repository",
+   "url": "https://github.com/itamos-ism/3D-PDR/blob/4488e11c016a1d9c2f376a7797365f95b0c2f89d/chemfiles/16o.dat#L102-L102",
+   "kind": "code"
+  },
+  "c3d_16o_dat_121": {
+   "cite": "3D-PDR code at commit 4488e11 (2026-11-04), chemfiles/16o.dat lines 121–121 — itamos-ism/3D-PDR repository",
+   "url": "https://github.com/itamos-ism/3D-PDR/blob/4488e11c016a1d9c2f376a7797365f95b0c2f89d/chemfiles/16o.dat#L121-L121",
+   "kind": "code"
+  },
+  "cuc_f2py_constants_f90_16": {
+   "cite": "UCLCHEM code at commit 479df67 (2026-11-05), src/fortran_src/f2py_constants.f90 lines 16–17 — uclchem/UCLCHEM repository",
+   "url": "https://github.com/uclchem/UCLCHEM/blob/479df67c5ee03ec165863f21d08452a27b0e6d81/src/fortran_src/f2py_constants.f90#L16-L17",
+   "kind": "code"
+  },
+  "cuc_defaultparameters_f90_26": {
+   "cite": "UCLCHEM code at commit 479df67 (2026-11-05), src/fortran_src/defaultparameters.f90 lines 26–29 — uclchem/UCLCHEM repository",
+   "url": "https://github.com/uclchem/UCLCHEM/blob/479df67c5ee03ec165863f21d08452a27b0e6d81/src/fortran_src/defaultparameters.f90#L26-L29",
+   "kind": "code"
+  },
+  "cuc_defaultparameters_f90_20": {
+   "cite": "UCLCHEM code at commit 479df67 (2026-11-05), src/fortran_src/defaultparameters.f90 lines 20–20 — uclchem/UCLCHEM repository",
+   "url": "https://github.com/uclchem/UCLCHEM/blob/479df67c5ee03ec165863f21d08452a27b0e6d81/src/fortran_src/defaultparameters.f90#L20-L20",
+   "kind": "code"
+  },
+  "cuc_defaultparameters_f90_34": {
+   "cite": "UCLCHEM code at commit 479df67 (2026-11-05), src/fortran_src/defaultparameters.f90 lines 34–34 — uclchem/UCLCHEM repository",
+   "url": "https://github.com/uclchem/UCLCHEM/blob/479df67c5ee03ec165863f21d08452a27b0e6d81/src/fortran_src/defaultparameters.f90#L34-L34",
+   "kind": "code"
+  },
+  "cuc_defaultparameters_f90_46": {
+   "cite": "UCLCHEM code at commit 479df67 (2026-11-05), src/fortran_src/defaultparameters.f90 lines 46–46 — uclchem/UCLCHEM repository",
+   "url": "https://github.com/uclchem/UCLCHEM/blob/479df67c5ee03ec165863f21d08452a27b0e6d81/src/fortran_src/defaultparameters.f90#L46-L46",
+   "kind": "code"
+  },
+  "cuc_defaultparameters_f90_24": {
+   "cite": "UCLCHEM code at commit 479df67 (2026-11-05), src/fortran_src/defaultparameters.f90 lines 24–24 — uclchem/UCLCHEM repository",
+   "url": "https://github.com/uclchem/UCLCHEM/blob/479df67c5ee03ec165863f21d08452a27b0e6d81/src/fortran_src/defaultparameters.f90#L24-L24",
+   "kind": "code"
+  },
+  "cuc_defaultparameters_f90_36": {
+   "cite": "UCLCHEM code at commit 479df67 (2026-11-05), src/fortran_src/defaultparameters.f90 lines 36–37 — uclchem/UCLCHEM repository",
+   "url": "https://github.com/uclchem/UCLCHEM/blob/479df67c5ee03ec165863f21d08452a27b0e6d81/src/fortran_src/defaultparameters.f90#L36-L37",
+   "kind": "code"
+  },
+  "cuc_user_settings_yaml_5": {
+   "cite": "UCLCHEM code at commit 479df67 (2026-11-05), Makerates/user_settings.yaml lines 5–7 — uclchem/UCLCHEM repository",
+   "url": "https://github.com/uclchem/UCLCHEM/blob/479df67c5ee03ec165863f21d08452a27b0e6d81/Makerates/user_settings.yaml#L5-L7",
+   "kind": "code"
+  },
+  "cuc_user_settings_yaml_2": {
+   "cite": "UCLCHEM code at commit 479df67 (2026-11-05), Makerates/user_settings.yaml lines 2–2 — uclchem/UCLCHEM repository",
+   "url": "https://github.com/uclchem/UCLCHEM/blob/479df67c5ee03ec165863f21d08452a27b0e6d81/Makerates/user_settings.yaml#L2-L2",
+   "kind": "code"
+  },
+  "cuc_f2py_constants_f90_4": {
+   "cite": "UCLCHEM code at commit 479df67 (2026-11-05), src/fortran_src/f2py_constants.f90 lines 4–4 — uclchem/UCLCHEM repository",
+   "url": "https://github.com/uclchem/UCLCHEM/blob/479df67c5ee03ec165863f21d08452a27b0e6d81/src/fortran_src/f2py_constants.f90#L4-L4",
+   "kind": "code"
+  },
+  "cuc_defaultparameters_f90_128": {
+   "cite": "UCLCHEM code at commit 479df67 (2026-11-05), src/fortran_src/defaultparameters.f90 lines 128–128 — uclchem/UCLCHEM repository",
+   "url": "https://github.com/uclchem/UCLCHEM/blob/479df67c5ee03ec165863f21d08452a27b0e6d81/src/fortran_src/defaultparameters.f90#L128-L128",
+   "kind": "code"
+  },
+  "cuc_defaultparameters_f90_44": {
+   "cite": "UCLCHEM code at commit 479df67 (2026-11-05), src/fortran_src/defaultparameters.f90 lines 44–44 — uclchem/UCLCHEM repository",
+   "url": "https://github.com/uclchem/UCLCHEM/blob/479df67c5ee03ec165863f21d08452a27b0e6d81/src/fortran_src/defaultparameters.f90#L44-L44",
+   "kind": "code"
+  },
+  "cuc_defaultparameters_f90_48": {
+   "cite": "UCLCHEM code at commit 479df67 (2026-11-05), src/fortran_src/defaultparameters.f90 lines 48–48 — uclchem/UCLCHEM repository",
+   "url": "https://github.com/uclchem/UCLCHEM/blob/479df67c5ee03ec165863f21d08452a27b0e6d81/src/fortran_src/defaultparameters.f90#L48-L48",
+   "kind": "code"
+  },
+  "cuc_defaultparameters_f90_53": {
+   "cite": "UCLCHEM code at commit 479df67 (2026-11-05), src/fortran_src/defaultparameters.f90 lines 53–53 — uclchem/UCLCHEM repository",
+   "url": "https://github.com/uclchem/UCLCHEM/blob/479df67c5ee03ec165863f21d08452a27b0e6d81/src/fortran_src/defaultparameters.f90#L53-L53",
+   "kind": "code"
+  },
+  "cuc_defaultparameters_f90_51": {
+   "cite": "UCLCHEM code at commit 479df67 (2026-11-05), src/fortran_src/defaultparameters.f90 lines 51–51 — uclchem/UCLCHEM repository",
+   "url": "https://github.com/uclchem/UCLCHEM/blob/479df67c5ee03ec165863f21d08452a27b0e6d81/src/fortran_src/defaultparameters.f90#L51-L51",
+   "kind": "code"
+  },
+  "cuc_defaultparameters_f90_111": {
+   "cite": "UCLCHEM code at commit 479df67 (2026-11-05), src/fortran_src/defaultparameters.f90 lines 111–111 — uclchem/UCLCHEM repository",
+   "url": "https://github.com/uclchem/UCLCHEM/blob/479df67c5ee03ec165863f21d08452a27b0e6d81/src/fortran_src/defaultparameters.f90#L111-L111",
+   "kind": "code"
+  },
+  "cuc_defaultparameters_f90_72": {
+   "cite": "UCLCHEM code at commit 479df67 (2026-11-05), src/fortran_src/defaultparameters.f90 lines 72–72 — uclchem/UCLCHEM repository",
+   "url": "https://github.com/uclchem/UCLCHEM/blob/479df67c5ee03ec165863f21d08452a27b0e6d81/src/fortran_src/defaultparameters.f90#L72-L72",
+   "kind": "code"
+  },
+  "cuc_heating_f90_25": {
+   "cite": "UCLCHEM code at commit 479df67 (2026-11-05), src/fortran_src/heating.f90 lines 25–25 — uclchem/UCLCHEM repository",
+   "url": "https://github.com/uclchem/UCLCHEM/blob/479df67c5ee03ec165863f21d08452a27b0e6d81/src/fortran_src/heating.f90#L25-L25",
+   "kind": "code"
+  },
+  "cuc_16o_dat_11": {
+   "cite": "UCLCHEM code at commit 479df67 (2026-11-05), Makerates/data/collisional_rates/16o.dat lines 11–11 — uclchem/UCLCHEM repository",
+   "url": "https://github.com/uclchem/UCLCHEM/blob/479df67c5ee03ec165863f21d08452a27b0e6d81/Makerates/data/collisional_rates/16o.dat#L11-L11",
+   "kind": "code"
+  },
+  "cuc_heating_f90_280": {
+   "cite": "UCLCHEM code at commit 479df67 (2026-11-05), src/fortran_src/heating.f90 lines 280–281 — uclchem/UCLCHEM repository",
+   "url": "https://github.com/uclchem/UCLCHEM/blob/479df67c5ee03ec165863f21d08452a27b0e6d81/src/fortran_src/heating.f90#L280-L281",
+   "kind": "code"
+  },
+  "cuc_p_h2_dat_13": {
+   "cite": "UCLCHEM code at commit 479df67 (2026-11-05), Makerates/data/collisional_rates/p-h2.dat lines 13–13 — uclchem/UCLCHEM repository",
+   "url": "https://github.com/uclchem/UCLCHEM/blob/479df67c5ee03ec165863f21d08452a27b0e6d81/Makerates/data/collisional_rates/p-h2.dat#L13-L13",
+   "kind": "code"
+  },
+  "cuc_heating_f90_196": {
+   "cite": "UCLCHEM code at commit 479df67 (2026-11-05), src/fortran_src/heating.f90 lines 196–196 — uclchem/UCLCHEM repository",
+   "url": "https://github.com/uclchem/UCLCHEM/blob/479df67c5ee03ec165863f21d08452a27b0e6d81/src/fortran_src/heating.f90#L196-L196",
+   "kind": "code"
+  },
+  "cuc_heating_f90_20": {
+   "cite": "UCLCHEM code at commit 479df67 (2026-11-05), src/fortran_src/heating.f90 lines 20–20 — uclchem/UCLCHEM repository",
+   "url": "https://github.com/uclchem/UCLCHEM/blob/479df67c5ee03ec165863f21d08452a27b0e6d81/src/fortran_src/heating.f90#L20-L20",
+   "kind": "code"
+  },
+  "cuc_heating_f90_19": {
+   "cite": "UCLCHEM code at commit 479df67 (2026-11-05), src/fortran_src/heating.f90 lines 19–19 — uclchem/UCLCHEM repository",
+   "url": "https://github.com/uclchem/UCLCHEM/blob/479df67c5ee03ec165863f21d08452a27b0e6d81/src/fortran_src/heating.f90#L19-L19",
+   "kind": "code"
+  },
+  "cuc_heating_f90_23": {
+   "cite": "UCLCHEM code at commit 479df67 (2026-11-05), src/fortran_src/heating.f90 lines 23–23 — uclchem/UCLCHEM repository",
+   "url": "https://github.com/uclchem/UCLCHEM/blob/479df67c5ee03ec165863f21d08452a27b0e6d81/src/fortran_src/heating.f90#L23-L23",
+   "kind": "code"
+  },
+  "cuc_heating_f90_17": {
+   "cite": "UCLCHEM code at commit 479df67 (2026-11-05), src/fortran_src/heating.f90 lines 17–18 — uclchem/UCLCHEM repository",
+   "url": "https://github.com/uclchem/UCLCHEM/blob/479df67c5ee03ec165863f21d08452a27b0e6d81/src/fortran_src/heating.f90#L17-L18",
+   "kind": "code"
+  },
+  "cuc_heating_f90_430": {
+   "cite": "UCLCHEM code at commit 479df67 (2026-11-05), src/fortran_src/heating.f90 lines 430–430 — uclchem/UCLCHEM repository",
+   "url": "https://github.com/uclchem/UCLCHEM/blob/479df67c5ee03ec165863f21d08452a27b0e6d81/src/fortran_src/heating.f90#L430-L430",
+   "kind": "code"
+  },
+  "cuc_heating_f90_22": {
+   "cite": "UCLCHEM code at commit 479df67 (2026-11-05), src/fortran_src/heating.f90 lines 22–22 — uclchem/UCLCHEM repository",
+   "url": "https://github.com/uclchem/UCLCHEM/blob/479df67c5ee03ec165863f21d08452a27b0e6d81/src/fortran_src/heating.f90#L22-L22",
+   "kind": "code"
+  },
+  "cuc_heating_f90_24": {
+   "cite": "UCLCHEM code at commit 479df67 (2026-11-05), src/fortran_src/heating.f90 lines 24–24 — uclchem/UCLCHEM repository",
+   "url": "https://github.com/uclchem/UCLCHEM/blob/479df67c5ee03ec165863f21d08452a27b0e6d81/src/fortran_src/heating.f90#L24-L24",
+   "kind": "code"
+  },
+  "cuc_chemistry_f90_300": {
+   "cite": "UCLCHEM code at commit 479df67 (2026-11-05), src/fortran_src/chemistry.f90 lines 300–300 — uclchem/UCLCHEM repository",
+   "url": "https://github.com/uclchem/UCLCHEM/blob/479df67c5ee03ec165863f21d08452a27b0e6d81/src/fortran_src/chemistry.f90#L300-L300",
+   "kind": "code"
+  },
+  "cuc_photoreactions_f90_132": {
+   "cite": "UCLCHEM code at commit 479df67 (2026-11-05), src/fortran_src/photoreactions.f90 lines 132–133 — uclchem/UCLCHEM repository",
+   "url": "https://github.com/uclchem/UCLCHEM/blob/479df67c5ee03ec165863f21d08452a27b0e6d81/src/fortran_src/photoreactions.f90#L132-L133",
+   "kind": "code"
+  },
+  "cuc_defaultparameters_f90_168": {
+   "cite": "UCLCHEM code at commit 479df67 (2026-11-05), src/fortran_src/defaultparameters.f90 lines 168–168 — uclchem/UCLCHEM repository",
+   "url": "https://github.com/uclchem/UCLCHEM/blob/479df67c5ee03ec165863f21d08452a27b0e6d81/src/fortran_src/defaultparameters.f90#L168-L168",
+   "kind": "code"
+  },
+  "cuc_photoreactions_f90_89": {
+   "cite": "UCLCHEM code at commit 479df67 (2026-11-05), src/fortran_src/photoreactions.f90 lines 89–90 — uclchem/UCLCHEM repository",
+   "url": "https://github.com/uclchem/UCLCHEM/blob/479df67c5ee03ec165863f21d08452a27b0e6d81/src/fortran_src/photoreactions.f90#L89-L90",
+   "kind": "code"
+  },
+  "cuc_photoreactions_f90_29": {
+   "cite": "UCLCHEM code at commit 479df67 (2026-11-05), src/fortran_src/photoreactions.f90 lines 29–29 — uclchem/UCLCHEM repository",
+   "url": "https://github.com/uclchem/UCLCHEM/blob/479df67c5ee03ec165863f21d08452a27b0e6d81/src/fortran_src/photoreactions.f90#L29-L29",
+   "kind": "code"
+  },
+  "cuc_coolant_module_f90_832": {
+   "cite": "UCLCHEM code at commit 479df67 (2026-11-05), src/fortran_src/coolant_module.f90 lines 832–832 — uclchem/UCLCHEM repository",
+   "url": "https://github.com/uclchem/UCLCHEM/blob/479df67c5ee03ec165863f21d08452a27b0e6d81/src/fortran_src/coolant_module.f90#L832-L832",
+   "kind": "code"
+  },
+  "cuc_coolant_module_f90_881": {
+   "cite": "UCLCHEM code at commit 479df67 (2026-11-05), src/fortran_src/coolant_module.f90 lines 881–881 — uclchem/UCLCHEM repository",
+   "url": "https://github.com/uclchem/UCLCHEM/blob/479df67c5ee03ec165863f21d08452a27b0e6d81/src/fortran_src/coolant_module.f90#L881-L881",
+   "kind": "code"
+  },
+  "cuc_defaultparameters_f90_80": {
+   "cite": "UCLCHEM code at commit 479df67 (2026-11-05), src/fortran_src/defaultparameters.f90 lines 80–80 — uclchem/UCLCHEM repository",
+   "url": "https://github.com/uclchem/UCLCHEM/blob/479df67c5ee03ec165863f21d08452a27b0e6d81/src/fortran_src/defaultparameters.f90#L80-L80",
+   "kind": "code"
+  },
+  "cuc_defaultparameters_f90_84": {
+   "cite": "UCLCHEM code at commit 479df67 (2026-11-05), src/fortran_src/defaultparameters.f90 lines 84–84 — uclchem/UCLCHEM repository",
+   "url": "https://github.com/uclchem/UCLCHEM/blob/479df67c5ee03ec165863f21d08452a27b0e6d81/src/fortran_src/defaultparameters.f90#L84-L84",
+   "kind": "code"
+  },
+  "cuc_defaultparameters_f90_83": {
+   "cite": "UCLCHEM code at commit 479df67 (2026-11-05), src/fortran_src/defaultparameters.f90 lines 83–83 — uclchem/UCLCHEM repository",
+   "url": "https://github.com/uclchem/UCLCHEM/blob/479df67c5ee03ec165863f21d08452a27b0e6d81/src/fortran_src/defaultparameters.f90#L83-L83",
+   "kind": "code"
+  },
+  "cuc_p_h2_dat_699": {
+   "cite": "UCLCHEM code at commit 479df67 (2026-11-05), Makerates/data/collisional_rates/p-h2.dat lines 699–699 — uclchem/UCLCHEM repository",
+   "url": "https://github.com/uclchem/UCLCHEM/blob/479df67c5ee03ec165863f21d08452a27b0e6d81/Makerates/data/collisional_rates/p-h2.dat#L699-L699",
+   "kind": "code"
+  },
+  "cuc_p_h2_dat_159": {
+   "cite": "UCLCHEM code at commit 479df67 (2026-11-05), Makerates/data/collisional_rates/p-h2.dat lines 159–159 — uclchem/UCLCHEM repository",
+   "url": "https://github.com/uclchem/UCLCHEM/blob/479df67c5ee03ec165863f21d08452a27b0e6d81/Makerates/data/collisional_rates/p-h2.dat#L159-L159",
+   "kind": "code"
+  },
+  "cuc_12co_dat_95": {
+   "cite": "UCLCHEM code at commit 479df67 (2026-11-05), Makerates/data/collisional_rates/12co.dat lines 95–95 — uclchem/UCLCHEM repository",
+   "url": "https://github.com/uclchem/UCLCHEM/blob/479df67c5ee03ec165863f21d08452a27b0e6d81/Makerates/data/collisional_rates/12co.dat#L95-L95",
+   "kind": "code"
+  },
+  "cuc_12c_nometa_dat_17": {
+   "cite": "UCLCHEM code at commit 479df67 (2026-11-05), Makerates/data/collisional_rates/12c+_nometa.dat lines 17–17 — uclchem/UCLCHEM repository",
+   "url": "https://github.com/uclchem/UCLCHEM/blob/479df67c5ee03ec165863f21d08452a27b0e6d81/Makerates/data/collisional_rates/12c+_nometa.dat#L17-L17",
+   "kind": "code"
+  },
+  "cuc_12c_nometa_dat_37": {
+   "cite": "UCLCHEM code at commit 479df67 (2026-11-05), Makerates/data/collisional_rates/12c+_nometa.dat lines 37–37 — uclchem/UCLCHEM repository",
+   "url": "https://github.com/uclchem/UCLCHEM/blob/479df67c5ee03ec165863f21d08452a27b0e6d81/Makerates/data/collisional_rates/12c+_nometa.dat#L37-L37",
+   "kind": "code"
+  },
+  "cuc_12c_nometa_dat_47": {
+   "cite": "UCLCHEM code at commit 479df67 (2026-11-05), Makerates/data/collisional_rates/12c+_nometa.dat lines 47–47 — uclchem/UCLCHEM repository",
+   "url": "https://github.com/uclchem/UCLCHEM/blob/479df67c5ee03ec165863f21d08452a27b0e6d81/Makerates/data/collisional_rates/12c+_nometa.dat#L47-L47",
+   "kind": "code"
+  },
+  "cuc_12c_dat_26": {
+   "cite": "UCLCHEM code at commit 479df67 (2026-11-05), Makerates/data/collisional_rates/12c.dat lines 26–26 — uclchem/UCLCHEM repository",
+   "url": "https://github.com/uclchem/UCLCHEM/blob/479df67c5ee03ec165863f21d08452a27b0e6d81/Makerates/data/collisional_rates/12c.dat#L26-L26",
+   "kind": "code"
+  },
+  "cuc_12c_dat_64": {
+   "cite": "UCLCHEM code at commit 479df67 (2026-11-05), Makerates/data/collisional_rates/12c.dat lines 64–64 — uclchem/UCLCHEM repository",
+   "url": "https://github.com/uclchem/UCLCHEM/blob/479df67c5ee03ec165863f21d08452a27b0e6d81/Makerates/data/collisional_rates/12c.dat#L64-L64",
+   "kind": "code"
+  },
+  "cuc_12c_dat_83": {
+   "cite": "UCLCHEM code at commit 479df67 (2026-11-05), Makerates/data/collisional_rates/12c.dat lines 83–83 — uclchem/UCLCHEM repository",
+   "url": "https://github.com/uclchem/UCLCHEM/blob/479df67c5ee03ec165863f21d08452a27b0e6d81/Makerates/data/collisional_rates/12c.dat#L83-L83",
+   "kind": "code"
+  },
+  "cuc_12c_dat_102": {
+   "cite": "UCLCHEM code at commit 479df67 (2026-11-05), Makerates/data/collisional_rates/12c.dat lines 102–102 — uclchem/UCLCHEM repository",
+   "url": "https://github.com/uclchem/UCLCHEM/blob/479df67c5ee03ec165863f21d08452a27b0e6d81/Makerates/data/collisional_rates/12c.dat#L102-L102",
+   "kind": "code"
+  },
+  "cuc_16o_dat_26": {
+   "cite": "UCLCHEM code at commit 479df67 (2026-11-05), Makerates/data/collisional_rates/16o.dat lines 26–26 — uclchem/UCLCHEM repository",
+   "url": "https://github.com/uclchem/UCLCHEM/blob/479df67c5ee03ec165863f21d08452a27b0e6d81/Makerates/data/collisional_rates/16o.dat#L26-L26",
+   "kind": "code"
+  },
+  "cuc_16o_dat_64": {
+   "cite": "UCLCHEM code at commit 479df67 (2026-11-05), Makerates/data/collisional_rates/16o.dat lines 64–64 — uclchem/UCLCHEM repository",
+   "url": "https://github.com/uclchem/UCLCHEM/blob/479df67c5ee03ec165863f21d08452a27b0e6d81/Makerates/data/collisional_rates/16o.dat#L64-L64",
+   "kind": "code"
+  },
+  "cuc_16o_dat_83": {
+   "cite": "UCLCHEM code at commit 479df67 (2026-11-05), Makerates/data/collisional_rates/16o.dat lines 83–83 — uclchem/UCLCHEM repository",
+   "url": "https://github.com/uclchem/UCLCHEM/blob/479df67c5ee03ec165863f21d08452a27b0e6d81/Makerates/data/collisional_rates/16o.dat#L83-L83",
+   "kind": "code"
+  },
+  "cuc_16o_dat_102": {
+   "cite": "UCLCHEM code at commit 479df67 (2026-11-05), Makerates/data/collisional_rates/16o.dat lines 102–102 — uclchem/UCLCHEM repository",
+   "url": "https://github.com/uclchem/UCLCHEM/blob/479df67c5ee03ec165863f21d08452a27b0e6d81/Makerates/data/collisional_rates/16o.dat#L102-L102",
+   "kind": "code"
+  },
+  "cuc_16o_dat_121": {
+   "cite": "UCLCHEM code at commit 479df67 (2026-11-05), Makerates/data/collisional_rates/16o.dat lines 121–121 — uclchem/UCLCHEM repository",
+   "url": "https://github.com/uclchem/UCLCHEM/blob/479df67c5ee03ec165863f21d08452a27b0e6d81/Makerates/data/collisional_rates/16o.dat#L121-L121",
    "kind": "code"
   }
  },
@@ -1143,232 +1723,2194 @@ button[disabled]{opacity:.5;cursor:default}
      "q": "&    radfield*EXP(-UV_FAC*av(dstep)) + radfield_internal(dstep)*EXP(-UV_FAC*av_internal(dstep)), &   ! attenuated radiation field"
     }
    ]
-  }
- ],
- "questions": [
-  {
-   "id": "obj",
-   "type": "radio",
-   "q": "What are you modelling?",
-   "hint": "Pick the closest match.",
-   "opts": [
-    [
-     "pdr",
-     "A UV-lit cloud surface or PDR",
-     [
-      "pdr",
-      "thermal"
-     ]
-    ],
-    [
-     "diffuse",
-     "A diffuse or translucent cloud",
-     [
-      "diffuse"
-     ]
-    ],
-    [
-     "core",
-     "A dark cloud or dense core",
-     [
-      "cores"
-     ]
-    ],
-    [
-     "hii",
-     "An H II region together with its PDR",
-     [
-      "hii"
-     ]
-    ],
-    [
-     "xray",
-     "Gas lit by X-rays",
-     [
-      "xray"
-     ]
-    ],
-    [
-     "shock",
-     "Shocked gas or outflows",
-     [
-      "shocks"
-     ]
-    ],
-    [
-     "disk",
-     "A protoplanetary disk",
-     [
-      "disk"
-     ]
-    ],
-    [
-     "sim",
-     "A simulated cloud or galaxy",
-     [
-      "hydro"
-     ]
-    ]
-   ]
   },
   {
-   "id": "geo",
-   "type": "radio",
-   "q": "Can a 1D slab represent its structure?",
-   "hint": "Clumpy or irregular gas lit from many directions needs 3D.",
-   "opts": [
+   "id": "uclpdr",
+   "name": "UCL_PDR",
+   "board": "UCL_PDR",
+   "tagline": "Time-dependent 1D slab PDR code from UCL (2002–2007 papers); its chemistry was carried into 3D-PDR.",
+   "links": [
     [
-     "1d",
-     "Yes, 1D is enough",
-     []
+     "Reference paper (Bell et al. 2006)",
+     "https://doi.org/10.1111/j.1365-2966.2006.10817.x"
     ],
     [
-     "3d",
-     "No, I need 3D",
-     [
-      "geom3d"
-     ]
+     "Code comparison (Röllig et al. 2007)",
+     "https://arxiv.org/abs/astro-ph/0702231"
+    ],
+    [
+     "Successor: 3D-PDR repository",
+     "https://github.com/itamos-ism/3D-PDR"
     ]
-   ]
-  },
-  {
-   "id": "time",
-   "type": "radio",
-   "q": "Does chemical age matter?",
-   "hint": "Choose evolution if you want abundances at a given time, before equilibrium.",
-   "opts": [
+   ],
+   "facts": [
     [
-     "steady",
-     "Steady state is fine",
-     []
+     "Geometry",
+     "One-dimensional semi-infinite slab illuminated from one side (2006)",
+     "bell06",
+     "The PDR is modelled as a one-dimensional semi-infinite slab, illuminated from one side."
     ],
     [
-     "evolve",
-     "I need the time evolution",
-     [
-      "timedep"
-     ]
+     "Chemical network",
+     "128 species, over 1700 reactions, UMIST99 rates (2006)",
+     "bell06",
+     "We adopt a chemical network containing 128 species and over 1700 reactions, including ion-molecule, photoionization and photodissociation reactions. … The reaction rates are taken from the UMIST99 database"
+    ],
+    [
+     "Shielding",
+     "H₂: Federman et al. (1979) single-line approximation; CO: van Dishoeck & Black (1988) factors (2006)",
+     "bell06",
+     "Self-shielding of H2 against photodissociation is calculated using the single line approximation of … The self-shielding factors of … are adopted for CO."
+    ],
+    [
+     "Successor",
+     "3D-PDR was developed from UCL_PDR and uses its chemistry",
+     "bisbas12",
+     "In this paper we present a development of the UCL_PDR code to treat three-dimensional structures of arbitrary density distribution."
+    ],
+    [
+     "Benchmark",
+     "Participant in the Röllig et al. 2007 PDR code comparison (S. Viti, W.-F. Thi, T. Bell)",
+     "rollig07",
+     "Table 2. List of participating codes."
     ]
-   ]
-  },
-  {
-   "id": "obs",
-   "type": "radio",
-   "q": "What will you compare with?",
-   "opts": [
-    [
-     "lines",
-     "Line intensities",
-     [
-      "lines",
-      "thermal"
-     ]
-    ],
-    [
-     "cols",
-     "Column densities or abundances",
-     []
-    ],
-    [
-     "ices",
-     "Ice abundances",
-     [
-      "ices"
-     ]
-    ],
-    [
-     "spec",
-     "A spectrum including ionized-gas lines",
-     [
-      "lines",
-      "hii"
-     ]
-    ]
-   ]
-  },
-  {
-   "id": "temp",
-   "type": "radio",
-   "q": "Gas temperature",
-   "opts": [
-    [
-     "solve",
-     "The code should compute it",
-     [
-      "thermal"
-     ]
-    ],
-    [
-     "given",
-     "I will prescribe it",
-     []
-    ]
-   ]
-  },
-  {
-   "id": "extra",
-   "type": "checkbox",
-   "q": "Anything else you need?",
-   "hint": "Optional.",
-   "opts": [
-    [
-     "h2",
-     "H₂ ro-vibrational lines",
-     [
-      "h2"
-     ]
-    ],
-    [
-     "cr",
-     "Cosmic rays attenuated with depth",
-     [
-      "cr"
-     ]
-    ],
-    [
-     "ices",
-     "Surface chemistry beyond H₂ formation",
-     [
-      "ices"
-     ]
-    ]
+   ],
+   "claims": [
+    {
+     "cap": "pdr",
+     "v": "yes",
+     "t": "Chemistry and thermal balance solved together at each depth into an FUV-lit slab.",
+     "s": "bell06",
+     "q": "The chemistry and thermal balance are calculated self-consistently at each depth point into the slab and at each time-step, producing chemical abundances, emission line strengths and gas temperatures as a function of depth and time."
+    },
+    {
+     "cap": "thermal",
+     "v": "yes",
+     "t": "Gas temperature from balancing heating and cooling at each depth.",
+     "s": "bell06",
+     "q": "The gas temperature is determined at each depth point using an iterative process to balance the total heating and cooling rates."
+    },
+    {
+     "cap": "timedep",
+     "v": "yes",
+     "t": "Fully time-dependent, including time-varying density and radiation profiles.",
+     "s": "rollig07",
+     "q": "UCL_PDR is a plane-parallel model focused on time-dependent chemistries with freeze-out and desorption. Its main features are a fully time-dependent treatment - including time-varying density and radiation profiles"
+    },
+    {
+     "cap": "lines",
+     "v": "yes",
+     "t": "Emission line strengths as a function of depth and time.",
+     "s": "bell06",
+     "q": "The chemistry and thermal balance are calculated self-consistently at each depth point into the slab and at each time-step, producing chemical abundances, emission line strengths and gas temperatures as a function of depth and time."
+    },
+    {
+     "cap": "ices",
+     "v": "yes",
+     "t": "Freeze-out and desorption (2007 comparison; switched off in the 2006 X-factor study).",
+     "s": "rollig07",
+     "q": "UCL_PDR is a plane-parallel model focused on time-dependent chemistries with freeze-out and desorption. Its main features are a fully time-dependent treatment - including time-varying density and radiation profiles"
+    },
+    {
+     "cap": "diffuse",
+     "v": "yes",
+     "t": "Applied to transient microstructure in the diffuse ISM.",
+     "s": "bell05",
+     "q": "This code is a development of the photodissociation region (PDR) code written by Viti and Thi … We investigate the chemistry in transient microstructure using a PDR code that self-consistently determines the chemistry and thermal balance on a one-dimensional adaptive spatial grid"
+    },
+    {
+     "cap": "geom3d",
+     "v": "no",
+     "t": "One-dimensional slab.",
+     "s": "bell06",
+     "q": "The PDR is modelled as a one-dimensional semi-infinite slab, illuminated from one side."
+    },
+    {
+     "cap": "h2",
+     "v": "no",
+     "t": "Rotationally excited H₂ is not treated separately (noted against Meudon in the 2006 benchmark).",
+     "s": "bell06",
+     "q": "The Meudon models also consider the increased photodissociation rate of H2 molecules in rotationally excited states, an effect neglected in the ucl_pdr code."
+    }
    ]
   }
  ],
- "tbd": [
-  [
-   "COSTAR",
-   "I. Kamp, F. Bertoldi, G.-J. van Zadelhoff"
+ "vocab": {
+  "pdr": {
+   "group": "Object",
+   "chip": "UV-lit cloud / PDR",
+   "terms": [
+    "pdr",
+    "pdrs",
+    "photodissociation",
+    "photon-dominated",
+    "photon dominated",
+    "fuv",
+    "far-ultraviolet",
+    "uv-lit",
+    "uv field",
+    "radiation field",
+    "g0",
+    "illuminated",
+    "orion bar"
+   ]
+  },
+  "diffuse": {
+   "group": "Object",
+   "chip": "Diffuse / translucent cloud",
+   "terms": [
+    "diffuse",
+    "translucent"
+   ]
+  },
+  "cores": {
+   "group": "Object",
+   "chip": "Dark cloud / dense core",
+   "terms": [
+    "dark cloud",
+    "dark clouds",
+    "dense core",
+    "dense cores",
+    "prestellar",
+    "pre-stellar",
+    "starless",
+    "cold core"
+   ]
+  },
+  "hii": {
+   "group": "Object",
+   "chip": "H II region",
+   "terms": [
+    "h ii",
+    "hii",
+    "h ii region",
+    "ionized gas",
+    "ionised gas",
+    "ionization front",
+    "ionisation front",
+    "nebula",
+    "recombination lines"
+   ]
+  },
+  "xray": {
+   "group": "Physics",
+   "chip": "X-rays",
+   "terms": [
+    "x-ray",
+    "x-rays",
+    "x ray",
+    "x rays",
+    "xray",
+    "xrays",
+    "xdr",
+    "xdrs",
+    "agn"
+   ]
+  },
+  "shocks": {
+   "group": "Object",
+   "chip": "Shocks / outflows",
+   "terms": [
+    "shock",
+    "shocks",
+    "shocked",
+    "outflow",
+    "outflows",
+    "jet",
+    "jets"
+   ]
+  },
+  "disk": {
+   "group": "Object",
+   "chip": "Protoplanetary disk",
+   "terms": [
+    "protoplanetary",
+    "disk",
+    "disks",
+    "disc",
+    "discs"
+   ]
+  },
+  "hydro": {
+   "group": "Geometry & structure",
+   "chip": "Density from a simulation",
+   "terms": [
+    "simulation",
+    "simulations",
+    "simulated",
+    "mhd",
+    "hydrodynamic",
+    "hydrodynamical",
+    "post-process",
+    "post-processing",
+    "postprocess",
+    "density profile"
+   ]
+  },
+  "geom3d": {
+   "group": "Geometry & structure",
+   "chip": "3D geometry",
+   "terms": [
+    "3d",
+    "three-dimensional",
+    "three dimensional",
+    "clumpy",
+    "irregular"
+   ]
+  },
+  "timedep": {
+   "group": "Chemistry",
+   "chip": "Time evolution",
+   "terms": [
+    "time-dependent",
+    "time dependent",
+    "time evolution",
+    "chemical age",
+    "evolution",
+    "evolving",
+    "yr",
+    "kyr",
+    "myr",
+    "years"
+   ]
+  },
+  "thermal": {
+   "group": "Physics",
+   "chip": "Gas temperature solved",
+   "terms": [
+    "gas temperature",
+    "temperature",
+    "heating",
+    "cooling",
+    "thermal balance"
+   ]
+  },
+  "lines": {
+   "group": "Observables",
+   "chip": "Line intensities",
+   "terms": [
+    "line intensity",
+    "line intensities",
+    "emission line",
+    "emission lines",
+    "intensities",
+    "synthetic observations",
+    "spectrum",
+    "spectra",
+    "[c ii]",
+    "c+ line",
+    "co lines",
+    "fine-structure"
+   ]
+  },
+  "h2": {
+   "group": "Observables",
+   "chip": "H₂ ro-vibrational lines",
+   "terms": [
+    "h2 lines",
+    "h2 line",
+    "h2 emission",
+    "h2 excitation",
+    "ro-vibrational",
+    "rovibrational",
+    "h2 levels"
+   ]
+  },
+  "cr": {
+   "group": "Physics",
+   "chip": "Cosmic-ray attenuation",
+   "terms": [
+    "cosmic ray",
+    "cosmic rays",
+    "cosmic-ray",
+    "cosmic-rays",
+    "crir",
+    "ionization rate",
+    "ionisation rate",
+    "zeta"
+   ]
+  },
+  "ices": {
+   "group": "Chemistry",
+   "chip": "Ices / grain surface",
+   "terms": [
+    "ice",
+    "ices",
+    "icy",
+    "freeze-out",
+    "freeze out",
+    "freezeout",
+    "depletion",
+    "grain surface",
+    "grain-surface",
+    "surface chemistry",
+    "mantle",
+    "mantles",
+    "desorption"
+   ]
+  }
+ },
+ "captable": {
+  "s": "rollig07",
+  "q": "Full capabilities of the PDR model codes participating in the Leiden comparison study",
+  "paper": [
+   "cloudy",
+   "meudon",
+   "uclpdr"
   ],
-  [
-   "HTBKW",
-   "D. Hollenbach, A. G. G. M. Tielens, M. G. Burton, M. J. Kaufman, M. G. Wolfire"
+  "sections": [
+   [
+    "Geometry",
+    [
+     [
+      "spherical",
+      "x||"
+     ],
+     [
+      "plane-parallel, finite",
+      "x|x|"
+     ],
+     [
+      "plane-parallel, semi-infinite",
+      "x|x|x"
+     ],
+     [
+      "circumstellar disc",
+      "x||"
+     ],
+     [
+      "ensemble of clouds",
+      "||"
+     ]
+    ]
+   ],
+   [
+    "Density",
+    [
+     [
+      "homogeneous",
+      "x|x|x"
+     ],
+     [
+      "density-law",
+      "x|x|x"
+     ],
+     [
+      "time dependent",
+      "x||x"
+     ],
+     [
+      "velocity field",
+      "x||"
+     ],
+     [
+      "– v = const",
+      "x||"
+     ],
+     [
+      "– v= v(r,...)",
+      "x||"
+     ]
+    ]
+   ],
+   [
+    "Radiation",
+    [
+     [
+      "isotropic radiation field",
+      "|x|"
+     ],
+     [
+      "uni-directional radiation field",
+      "x|x|x"
+     ],
+     [
+      "combination of isotropic+illuminating star",
+      "|x|"
+     ],
+     [
+      "Habing field",
+      "x||x"
+     ],
+     [
+      "Draine field",
+      "x|x|"
+     ],
+     [
+      "optional star",
+      "x|x|"
+     ],
+     [
+      "detailed SED",
+      "x|x|"
+     ],
+     [
+      "other",
+      "x||"
+     ],
+     [
+      "external radiation source",
+      "x|x|x"
+     ],
+     [
+      "internal radiation source",
+      "||"
+     ]
+    ]
+   ],
+   [
+    "Chemistry",
+    [
+     [
+      "stationary chemistry",
+      "x|x|"
+     ],
+     [
+      "time-dependent chemistry",
+      "x||x"
+     ],
+     [
+      "advection flow",
+      "x||"
+     ],
+     [
+      "UMIST95",
+      "x|x|x"
+     ],
+     [
+      "UMIST99",
+      "x||x"
+     ],
+     [
+      "NSM",
+      "|x|"
+     ],
+     [
+      "other database",
+      "x|x|"
+     ],
+     [
+      "fixed number of species",
+      "x||x"
+     ],
+     [
+      "variable number of species",
+      "|x|"
+     ],
+     [
+      "– number of species",
+      "96||128"
+     ],
+     [
+      "PAH's included",
+      "x|x|"
+     ],
+     [
+      "freeze-out on grains included",
+      "x|x|x"
+     ],
+     [
+      "H₂ formation on grains",
+      "x|x|x"
+     ],
+     [
+      "formation of other molecules on grains",
+      "|x|x"
+     ],
+     [
+      "desorption mechanisms included",
+      "|x|"
+     ],
+     [
+      "– thermal desorption",
+      "x||"
+     ],
+     [
+      "– photoevaporation",
+      "|x|"
+     ],
+     [
+      "– CR spot heating",
+      "x|x|"
+     ],
+     [
+      "– grain-grain collisions",
+      "|x|"
+     ],
+     [
+      "metallicity included",
+      "x|x|x"
+     ]
+    ]
+   ],
+   [
+    "Isotopomers",
+    [
+     [
+      "¹³C",
+      "x|x|"
+     ],
+     [
+      "¹⁷O",
+      "||"
+     ],
+     [
+      "¹⁸O",
+      "|x|"
+     ],
+     [
+      "D",
+      "x|x|"
+     ]
+    ]
+   ],
+   [
+    "Thermal balance",
+    [
+     [
+      "fixed temperature",
+      "x|x|x"
+     ],
+     [
+      "temperature determined from energy balance",
+      "x|x|x"
+     ]
+    ]
+   ],
+   [
+    "Cooling",
+    [
+     [
+      "gas-grain cooling",
+      "x|x|x"
+     ],
+     [
+      "radiative recombination",
+      "x|x|"
+     ],
+     [
+      "chemical balance",
+      "|x|"
+     ],
+     [
+      "[OI] lines",
+      "x|x|x"
+     ],
+     [
+      "¹²CO rotational lines",
+      "x|x|x"
+     ],
+     [
+      "¹³CO rotational lines",
+      "x|x|"
+     ],
+     [
+      "[CII] line",
+      "x|x|x"
+     ],
+     [
+      "[CI] lines",
+      "x|x|x"
+     ],
+     [
+      "[SiII] lines",
+      "x|x|"
+     ],
+     [
+      "OH rotational lines",
+      "|x|"
+     ],
+     [
+      "H₂O rotational lines",
+      "|x|"
+     ],
+     [
+      "H₂ rotational lines",
+      "x|x|x"
+     ],
+     [
+      "HD rotational lines",
+      "x|x|"
+     ],
+     [
+      "[OI] 6300 Å metastable lines",
+      "x|x|x"
+     ],
+     [
+      "CH rotational lines",
+      "||"
+     ],
+     [
+      "Ly α metastable lines",
+      "x||x"
+     ],
+     [
+      "Fe(24µm,34µm), [FeII](26µm,35.4µm)",
+      "x||"
+     ],
+     [
+      "H₂ (rot-vib)",
+      "x|x|"
+     ]
+    ]
+   ],
+   [
+    "Heating",
+    [
+     [
+      "H₂ vibrational deexcitation",
+      "x|x|x"
+     ],
+     [
+      "– single line approx.",
+      "x||x"
+     ],
+     [
+      "– only n-levels, but no J",
+      "||"
+     ],
+     [
+      "– full rot-vib treatment",
+      "x|x|"
+     ],
+     [
+      "H₂ dissociation",
+      "x|x|x"
+     ],
+     [
+      "H₂ formation",
+      "x|x|x"
+     ],
+     [
+      "CR heating",
+      "x|x|x"
+     ],
+     [
+      "PE heating",
+      "x|x|x"
+     ],
+     [
+      "XR heating",
+      "x||x"
+     ],
+     [
+      "PAH heating",
+      "x|x|x"
+     ],
+     [
+      "photoionization",
+      "x|x|x"
+     ],
+     [
+      "– carbon ionization heating",
+      "x|x|x"
+     ],
+     [
+      "– other species (Si, etc.)",
+      "x|x|"
+     ],
+     [
+      "gas-grain collisions",
+      "x|x|x"
+     ],
+     [
+      "turbulence heating",
+      "x|x|x"
+     ],
+     [
+      "chemical balance",
+      "|x|x"
+     ]
+    ]
+   ],
+   [
+    "UV transfer",
+    [
+     [
+      "solved self-consistently",
+      "x|x|x"
+     ],
+     [
+      "simple exponential attenuation",
+      "x|x|x"
+     ],
+     [
+      "bi-exponential attenuation",
+      "||"
+     ],
+     [
+      "full RT in lines",
+      "|x|"
+     ]
+    ]
+   ],
+   [
+    "Dust",
+    [
+     [
+      "treatment of rad. transfer",
+      "x|x|"
+     ],
+     [
+      "grain size distribution",
+      "x|x|x"
+     ],
+     [
+      "extinction/scattering law",
+      "x|x|x"
+     ],
+     [
+      "albedo",
+      "x|x|x"
+     ],
+     [
+      "scattering law",
+      "x|x|"
+     ]
+    ]
+   ],
+   [
+    "H₂ shielding",
+    [
+     [
+      "shielding factors",
+      "x||"
+     ],
+     [
+      "single line",
+      "x||x"
+     ],
+     [
+      "detailed solution",
+      "x|x|"
+     ]
+    ]
+   ],
+   [
+    "CO shielding",
+    [
+     [
+      "shielding factors",
+      "x||x"
+     ],
+     [
+      "single line",
+      "x||"
+     ],
+     [
+      "detailed solution",
+      "|x|"
+     ],
+     [
+      "isotope selective photodissociation",
+      "|x|"
+     ]
+    ]
+   ],
+   [
+    "UV profile function",
+    [
+     [
+      "Gaussian",
+      "||x"
+     ],
+     [
+      "Voigt",
+      "x|x|"
+     ],
+     [
+      "Box",
+      "||"
+     ],
+     [
+      "other",
+      "||"
+     ]
+    ]
+   ],
+   [
+    "Radiative transfer in cooling lines",
+    [
+     [
+      "escape probability",
+      "x|x|x"
+     ],
+     [
+      "other",
+      "||"
+     ],
+     [
+      "IR pumping",
+      "x||"
+     ]
+    ]
+   ],
+   [
+    "Observational lines",
+    [
+     [
+      "self-consistent treatment with cooling",
+      "x||x"
+     ],
+     [
+      "escape probability",
+      "x||x"
+     ],
+     [
+      "other",
+      "|x|"
+     ],
+     [
+      "H₂",
+      "x|x|"
+     ],
+     [
+      "HD",
+      "|x|"
+     ],
+     [
+      "¹²CO",
+      "x|x|x"
+     ],
+     [
+      "¹³CO",
+      "x|x|"
+     ],
+     [
+      "C¹⁸O",
+      "|x|"
+     ],
+     [
+      "¹³C¹⁸O",
+      "|x|"
+     ],
+     [
+      "[OI]",
+      "x|x|x"
+     ],
+     [
+      "[CII]",
+      "x|x|x"
+     ],
+     [
+      "[CI]",
+      "x|x|x"
+     ],
+     [
+      "Si⁺",
+      "x|x|"
+     ],
+     [
+      "CS",
+      "|x|"
+     ],
+     [
+      "H₂O",
+      "||"
+     ],
+     [
+      "H₂¹⁸O",
+      "||"
+     ],
+     [
+      "HCO⁺",
+      "|x|"
+     ],
+     [
+      "OH",
+      "||"
+     ],
+     [
+      "[SiI]",
+      "x||"
+     ],
+     [
+      "[SI],[SII]",
+      "x||"
+     ],
+     [
+      "[FeI], [FeII]",
+      "x||"
+     ]
+    ]
+   ],
+   [
+    "Computed line properties",
+    [
+     [
+      "resolved line profile",
+      "|x|"
+     ],
+     [
+      "continuum rad./rad transfer in UV",
+      "x|x|"
+     ],
+     [
+      "line center intensities",
+      "x|x|"
+     ],
+     [
+      "line integrated intensities",
+      "x|x|x"
+     ],
+     [
+      "optical depths",
+      "x|x|x"
+     ],
+     [
+      "Gaussian line profile",
+      "x|x|"
+     ],
+     [
+      "box line profile",
+      "||"
+     ],
+     [
+      "turbulence included",
+      "x|x|"
+     ]
+    ]
+   ],
+   [
+    "Collisions",
+    [
+     [
+      "H-H",
+      "x||"
+     ],
+     [
+      "H₂-H",
+      "x|x|x"
+     ],
+     [
+      "H₂ - H⁺",
+      "x|x|"
+     ],
+     [
+      "H₂ - e",
+      "x|x|"
+     ],
+     [
+      "H₂ - H₂",
+      "x|x|"
+     ],
+     [
+      "CO-H",
+      "x|x|x"
+     ],
+     [
+      "CO-H₂",
+      "x|x|x"
+     ],
+     [
+      "CO-e",
+      "x||x"
+     ],
+     [
+      "CO - He",
+      "|x|x"
+     ],
+     [
+      "C-H",
+      "x|x|x"
+     ],
+     [
+      "C-H₂",
+      "x|x|x"
+     ],
+     [
+      "C-e",
+      "x|x|x"
+     ],
+     [
+      "C - He",
+      "x|x|x"
+     ],
+     [
+      "C - H₂O",
+      "||"
+     ],
+     [
+      "C⁺ - H",
+      "x|x|x"
+     ],
+     [
+      "C⁺ - H₂",
+      "x|x|x"
+     ],
+     [
+      "C⁺ - e",
+      "x||x"
+     ],
+     [
+      "O - H",
+      "x|x|x"
+     ],
+     [
+      "O - H₂",
+      "x|x|x"
+     ],
+     [
+      "O - H⁺",
+      "x|x|x"
+     ],
+     [
+      "O - e",
+      "x|x|x"
+     ],
+     [
+      "O - He",
+      "x|x|x"
+     ],
+     [
+      "OH - H",
+      "||"
+     ],
+     [
+      "OH - He",
+      "||"
+     ],
+     [
+      "OH - H₂",
+      "||"
+     ],
+     [
+      "H⁻ - H",
+      "x||"
+     ],
+     [
+      "H₂O - e",
+      "||"
+     ],
+     [
+      "H₂O - H",
+      "||"
+     ],
+     [
+      "H₂O - H₂",
+      "||"
+     ],
+     [
+      "H₂O - O",
+      "||"
+     ],
+     [
+      "dust - H/H₂",
+      "x||"
+     ],
+     [
+      "dust-any",
+      "x||"
+     ],
+     [
+      "Si⁺ - H",
+      "x|x|"
+     ],
+     [
+      "HD - H",
+      "|x|"
+     ],
+     [
+      "HD - H₂",
+      "|x|"
+     ],
+     [
+      "PAH-any",
+      "x||"
+     ]
+    ]
+   ],
+   [
+    "Output",
+    [
+     [
+      "abundance profile over (A_V/depth)",
+      "x|x|x"
+     ],
+     [
+      "column density over (A_V/depth)",
+      "x|x|x"
+     ],
+     [
+      "temperature profile over (A_V/depth)",
+      "x|x|x"
+     ],
+     [
+      "emitted intensities",
+      "x|x|x"
+     ],
+     [
+      "opacities at line center",
+      "|x|"
+     ],
+     [
+      "heating and cooling rates over (A_V/depth)",
+      "x|x|x"
+     ],
+     [
+      "chemical rates over (A_V/depth)",
+      "|x|x"
+     ],
+     [
+      "excitation diagram of H₂",
+      "x|x|"
+     ]
+    ]
+   ]
   ],
-  [
-   "KOSMA-τ",
-   "H. Störzer, J. Stutzki, A. Sternberg, B. Köster, M. Zielinsky, U. Leuenhagen"
-  ],
-  [
-   "Lee96mod",
-   "H.-H. Lee, E. Herbst, G. Pineau des Forêts, E. Roueff, J. Le Bourlot, O. Morata"
-  ],
-  [
-   "Leiden",
-   "J. Black, E. van Dishoeck, D. Jansen, B. Jonkheid"
-  ],
-  [
-   "Meijerink",
-   "R. Meijerink, M. Spaans"
-  ],
-  [
-   "Sternberg",
-   "A. Sternberg, A. Dalgarno"
-  ],
-  [
-   "UCL_PDR",
-   "S. Viti, W.-F. Thi, T. Bell"
-  ]
- ]
+  "ev": {
+   "3dpdr": {
+    "Geometry/spherical": {
+     "v": "yes",
+     "s": "bisbas12",
+     "q": "a uniform-density spherical cloud interacting with a plane-parallel external radiation field",
+     "t": "Spherical clouds are among the 2012 applications; a spherical input grid ships in ics/3Dsphere.dat."
+    },
+    "Geometry/plane-parallel, semi-infinite": {
+     "v": "yes",
+     "s": "bisbas12",
+     "q": "we have restricted the escape of photons from the cloud to a single ray directed towards the illuminated surface, thereby emulating a semi-infinite slab",
+     "t": "Used for the 2012 benchmark against Röllig et al. (2007)."
+    },
+    "Density/homogeneous": {
+     "v": "yes",
+     "s": "bisbas12",
+     "q": "which can treat PDRs of arbitrary density distribution",
+     "t": "Any density field, uniform included."
+    },
+    "Density/density-law": {
+     "v": "yes",
+     "s": "bisbas12",
+     "q": "which can treat PDRs of arbitrary density distribution",
+     "t": "Takes an arbitrary density distribution as input."
+    },
+    "Radiation/isotropic radiation field": {
+     "v": "yes",
+     "s": "c3d_uvfield_f90_91",
+     "q": "pdr(p)%rad_surface = Gext(1)/real(nrays,kind=dp)",
+     "t": "In 3D runs the field strength is split equally over all HEALPix rays."
+    },
+    "Radiation/uni-directional radiation field": {
+     "v": "yes",
+     "s": "c3d_uvfield_f90_89",
+     "q": "pdr(p)%rad_surface(6) = Gext(1)!-DOT_PRODUCT(Gext(:),vectors(:,j))",
+     "t": "In 1D runs the field enters along a single ray."
+    },
+    "Radiation/combination of isotropic+illuminating star": {
+     "v": "no",
+     "s": "c3d_input_parameters_f90_41",
+     "q": "read(12,*) Gext(1)",
+     "t": "The code reads one field strength. The 2012 paper offered plane-parallel, isotropic and point-source fields in any combination; this commit no longer does."
+    },
+    "Radiation/Draine field": {
+     "v": "yes",
+     "s": "c3d_params_dat_11",
+     "q": "10                         !G0 (in Draine field units) -x to +x in 1D",
+     "t": "Field strength is given in Draine units."
+    },
+    "Radiation/optional star": {
+     "v": "no",
+     "s": "c3d_input_parameters_f90_41",
+     "q": "read(12,*) Gext(1)",
+     "t": "No point source at this commit (the 2012 paper had one, \"PNT\")."
+    },
+    "Radiation/external radiation source": {
+     "v": "yes",
+     "s": "c3d_params_dat_11",
+     "q": "10                         !G0 (in Draine field units) -x to +x in 1D",
+     "t": "External FUV field."
+    },
+    "Chemistry/stationary chemistry": {
+     "v": "yes",
+     "s": "c3d_config_mk_50",
+     "q": "#CHEMSTEADY       : 1 - Continue each chemical integration in doubling time\n#                       blocks (up to 128x the evolution time) until no\n#                       species changes by >1% over a doubling. Otherwise the\n#                       chemical age of a grid point depends on how many",
+     "t": "Default (CHEMSTEADY = 1): integrates until abundances stop changing."
+    },
+    "Chemistry/time-dependent chemistry": {
+     "v": "partial",
+     "s": "c3d_config_mk_57",
+     "q": "#                   0 - Switch off (each call advances by the evolution\n#                       time only)",
+     "t": "With CHEMSTEADY = 0 each call advances the chemistry by the chosen end time; the shipped default runs to steady state."
+    },
+    "Chemistry/other database": {
+     "v": "yes",
+     "s": "joss3d",
+     "q": "a sub-set of the UMIST2012 chemical network",
+     "t": "Networks are subsets of UMIST2012."
+    },
+    "Chemistry/variable number of species": {
+     "v": "yes",
+     "s": "c3d_config_mk_18",
+     "q": "#NETWORK \t  : REDUCED (33 species & 331 reactions)\n#         \t    MEDIUM  (77 species & 1158 reactions; due to BALG)\n#         \t    FULL    (215 species & 2926 rections)",
+     "t": "Choice of shipped networks, or a user network (rates_mynetwork.d)."
+    },
+    "Chemistry/– number of species": {
+     "v": "yes",
+     "s": "c3d_config_mk_18",
+     "q": "#NETWORK \t  : REDUCED (33 species & 331 reactions)\n#         \t    MEDIUM  (77 species & 1158 reactions; due to BALG)\n#         \t    FULL    (215 species & 2926 rections)",
+     "t": "REDUCED 33, MEDIUM 77, FULL 215 species.",
+     "d": "33–215"
+    },
+    "Chemistry/PAH's included": {
+     "v": "partial",
+     "s": "c3d_species_full_d_8",
+     "q": "8,PAH,0.00E+00,420.0",
+     "t": "PAH, PAH⁺ and PAH⁻ are in the FULL network only, not in the default REDUCED one."
+    },
+    "Chemistry/freeze-out on grains included": {
+     "v": "partial",
+     "s": "c3d_calc_reac_rates_f90_550",
+     "q": "!     Freeze-out of neutral species:",
+     "t": "Freeze-out rates are coded. The solver has this reaction type, but none of the shipped networks (chemfiles/rates_*.d) contains such reactions, so a user network is needed."
+    },
+    "Chemistry/H₂ formation on grains": {
+     "v": "yes",
+     "s": "c3d_config_mk_39",
+     "q": "#H2FORM\t          : CT02   - Cazaux & Tielens (2002,2004) treatment\n#\t            SIMPLE - 3e-18*sqrt(Tgas)*exp(-Tgas/1e3) expression\n#\t            R07    - Roellig+07 benchmarking paper",
+     "t": "Cazaux & Tielens (default), a simple fit, or the Röllig et al. (2007) benchmark rate."
+    },
+    "Chemistry/formation of other molecules on grains": {
+     "v": "partial",
+     "s": "c3d_calc_reac_rates_f90_627",
+     "q": "!     Grain mantle reactions:",
+     "t": "Grain-mantle reactions are coded. The solver has this reaction type, but none of the shipped networks (chemfiles/rates_*.d) contains such reactions, so a user network is needed."
+    },
+    "Chemistry/desorption mechanisms included": {
+     "v": "partial",
+     "s": "c3d_calc_reac_rates_f90_221",
+     "q": "IF(REACTANT(I,2).EQ.\"CRH   \") GOTO 6\nIF(REACTANT(I,2).EQ.\"PHOTD \") GOTO 7",
+     "t": "Cosmic-ray, photo- and thermal desorption are coded. The solver has this reaction type, but none of the shipped networks (chemfiles/rates_*.d) contains such reactions, so a user network is needed."
+    },
+    "Chemistry/– thermal desorption": {
+     "v": "partial",
+     "s": "c3d_calc_reac_rates_f90_618",
+     "q": "!     Thermal desorption:",
+     "t": "Hasegawa, Herbst & Leung (1992). The solver has this reaction type, but none of the shipped networks (chemfiles/rates_*.d) contains such reactions, so a user network is needed."
+    },
+    "Chemistry/– photoevaporation": {
+     "v": "partial",
+     "s": "c3d_calc_reac_rates_f90_597",
+     "q": "!     Photodesorption:",
+     "t": "Photodesorption. The solver has this reaction type, but none of the shipped networks (chemfiles/rates_*.d) contains such reactions, so a user network is needed."
+    },
+    "Chemistry/– CR spot heating": {
+     "v": "partial",
+     "s": "c3d_calc_reac_rates_f90_580",
+     "q": "!     Desorption due to cosmic ray heating:",
+     "t": "Roberts et al. (2007) cosmic-ray desorption. The solver has this reaction type, but none of the shipped networks (chemfiles/rates_*.d) contains such reactions, so a user network is needed."
+    },
+    "Chemistry/metallicity included": {
+     "v": "yes",
+     "s": "c3d_params_dat_13",
+     "q": "1                          !Dust-to-gas normalized to 1e-2",
+     "t": "A metallicity factor scales the dust-to-gas ratio, A_V per column and the photoelectric heating; elemental abundances are set by the user."
+    },
+    "Isotopomers/¹³C": {
+     "v": "no",
+     "s": "c3d_config_mk_18",
+     "q": "#NETWORK \t  : REDUCED (33 species & 331 reactions)\n#         \t    MEDIUM  (77 species & 1158 reactions; due to BALG)\n#         \t    FULL    (215 species & 2926 rections)",
+     "t": "Checked: no ¹³C species in any shipped network (chemfiles/species_*.d). ¹³CO can still be a coolant, scaled from CO by an isotope ratio (see Cooling)."
+    },
+    "Isotopomers/¹⁸O": {
+     "v": "no",
+     "s": "c3d_config_mk_18",
+     "q": "#NETWORK \t  : REDUCED (33 species & 331 reactions)\n#         \t    MEDIUM  (77 species & 1158 reactions; due to BALG)\n#         \t    FULL    (215 species & 2926 rections)",
+     "t": "Checked: no ¹⁸O species in any shipped network."
+    },
+    "Isotopomers/D": {
+     "v": "no",
+     "s": "c3d_config_mk_18",
+     "q": "#NETWORK \t  : REDUCED (33 species & 331 reactions)\n#         \t    MEDIUM  (77 species & 1158 reactions; due to BALG)\n#         \t    FULL    (215 species & 2926 rections)",
+     "t": "Checked: no deuterated species in any shipped network."
+    },
+    "Thermal balance/fixed temperature": {
+     "v": "yes",
+     "s": "c3d_config_mk_23",
+     "q": "#THERMALBALANCE   : 1 - for thermal balance iterations\n#\t\t    0 - for isothermal runs (needs GUESS_TEMP=0 also)",
+     "t": "Isothermal runs with THERMALBALANCE = 0."
+    },
+    "Thermal balance/temperature determined from energy balance": {
+     "v": "yes",
+     "s": "c3d_config_mk_23",
+     "q": "#THERMALBALANCE   : 1 - for thermal balance iterations\n#\t\t    0 - for isothermal runs (needs GUESS_TEMP=0 also)",
+     "t": "Default."
+    },
+    "Cooling/gas-grain cooling": {
+     "v": "yes",
+     "s": "c3d_heatingfunctions_f90_256",
+     "q": "!     lower than the gas temperature, this becomes a cooling mechanism",
+     "t": "Gas-grain collisions cool the gas when the dust is colder."
+    },
+    "Cooling/[OI] lines": {
+     "v": "yes",
+     "s": "c3d_params_dat_50",
+     "q": "12co.dat\t\t   !CO Do not change the following order\n12c+.dat\t\t   !CII\n12c.dat  \t\t   !CI\n16o.dat  \t\t   !OI",
+     "t": "Default coolant."
+    },
+    "Cooling/¹²CO rotational lines": {
+     "v": "yes",
+     "s": "c3d_params_dat_50",
+     "q": "12co.dat\t\t   !CO Do not change the following order\n12c+.dat\t\t   !CII\n12c.dat  \t\t   !CI\n16o.dat  \t\t   !OI",
+     "t": "Default coolant."
+    },
+    "Cooling/¹³CO rotational lines": {
+     "v": "partial",
+     "s": "c3d_input_parameters_f90_104",
+     "q": "!followed by an isotope ratio (e.g. \"13co.dat 60\"), with an inline \"!...\"",
+     "t": "Optional: list 13co.dat (shipped in chemfiles/) with an isotope ratio; not in the default list."
+    },
+    "Cooling/[CII] line": {
+     "v": "yes",
+     "s": "c3d_params_dat_50",
+     "q": "12co.dat\t\t   !CO Do not change the following order\n12c+.dat\t\t   !CII\n12c.dat  \t\t   !CI\n16o.dat  \t\t   !OI",
+     "t": "Default coolant."
+    },
+    "Cooling/[CI] lines": {
+     "v": "yes",
+     "s": "c3d_params_dat_50",
+     "q": "12co.dat\t\t   !CO Do not change the following order\n12c+.dat\t\t   !CII\n12c.dat  \t\t   !CI\n16o.dat  \t\t   !OI",
+     "t": "Default coolant."
+    },
+    "Cooling/OH rotational lines": {
+     "v": "partial",
+     "s": "c3d_oh_dat_2",
+     "q": "OH",
+     "t": "Optional: oh.dat ships in chemfiles/ and any LAMDA file can be listed as a coolant; not in the default list."
+    },
+    "Cooling/H₂ rotational lines": {
+     "v": "no",
+     "s": "c3d_params_dat_50",
+     "q": "12co.dat\t\t   !CO Do not change the following order\n12c+.dat\t\t   !CII\n12c.dat  \t\t   !CI\n16o.dat  \t\t   !OI",
+     "t": "H₂ is not a coolant at this commit. The JOSS draft in the same repository announces H₂ line emission (Gaches et al., submitted); it is not in this source."
+    },
+    "Cooling/[OI] 6300 Å metastable lines": {
+     "v": "yes",
+     "s": "c3d_16o_dat_11",
+     "q": "4    15867.862     5.0  1_D_2",
+     "t": "The shipped O file includes the ¹D₂ level, the upper level of [OI] 6300 Å."
+    },
+    "Cooling/H₂ (rot-vib)": {
+     "v": "no",
+     "s": "c3d_params_dat_50",
+     "q": "12co.dat\t\t   !CO Do not change the following order\n12c+.dat\t\t   !CII\n12c.dat  \t\t   !CI\n16o.dat  \t\t   !OI",
+     "t": "Not at this commit (see H₂ rotational lines)."
+    },
+    "Heating/H₂ vibrational deexcitation": {
+     "v": "yes",
+     "s": "c3d_heatingfunctions_f90_187",
+     "q": "!     H2 FUV pumping heating\n!\n!     2.2 eV on average per vibrationally excited H2* molecule\n!     See: Hollenbach & McKee (1979)",
+     "t": "Hollenbach & McKee (1979) FUV-pumping heating."
+    },
+    "Heating/H₂ dissociation": {
+     "v": "yes",
+     "s": "c3d_heatingfunctions_f90_178",
+     "q": "!     H2 photodissociation heating\n!\n!     0.4 eV on average per photodissociated molecule",
+     "t": "0.4 eV per photodissociation."
+    },
+    "Heating/H₂ formation": {
+     "v": "yes",
+     "s": "c3d_heatingfunctions_f90_168",
+     "q": "!     H2 formation heating\n!\n!     Assume 1.5 eV liberated as heat during H2 formation",
+     "t": "1.5 eV per H₂ formed."
+    },
+    "Heating/CR heating": {
+     "v": "yes",
+     "s": "c3d_heatingfunctions_f90_201",
+     "q": "!     Cosmic-ray ionization heating\n!\n!     8.0 eV of heat deposited per primary ionization (plus some from He ionization)",
+     "t": "Heating per cosmic-ray ionization (Tielens & Hollenbach 1985 treatment)."
+    },
+    "Heating/PE heating": {
+     "v": "yes",
+     "s": "c3d_heatingfunctions_f90_108",
+     "q": "!  Grain + PAH photoelectric heating (MRN size distribution; r = 3-100\n!  Å)\n!\n!  Use the treatment of Bakes & Tielens (1994, ApJ, 427, 822) with the\n!  modifications suggested by Wolfire et al. (2003, ApJ, 587, 278) to",
+     "t": "Bakes & Tielens (1994) with Wolfire et al. (2003) changes."
+    },
+    "Heating/XR heating": {
+     "v": "no",
+     "s": "c3d_heatingfunctions_f90_331",
+     "q": "!           & + SOFTXRAY_HEATING &",
+     "t": "Soft X-ray heating is in the source but commented out of the total."
+    },
+    "Heating/PAH heating": {
+     "v": "yes",
+     "s": "c3d_heatingfunctions_f90_108",
+     "q": "!  Grain + PAH photoelectric heating (MRN size distribution; r = 3-100\n!  Å)\n!\n!  Use the treatment of Bakes & Tielens (1994, ApJ, 427, 822) with the\n!  modifications suggested by Wolfire et al. (2003, ApJ, 587, 278) to",
+     "t": "PAHs are part of the photoelectric heating term."
+    },
+    "Heating/photoionization": {
+     "v": "yes",
+     "s": "c3d_heatingfunctions_f90_160",
+     "q": "!     Carbon photoionization heating\n!\n!     1 eV on average per carbon ionization",
+     "t": "Carbon only."
+    },
+    "Heating/– carbon ionization heating": {
+     "v": "yes",
+     "s": "c3d_heatingfunctions_f90_160",
+     "q": "!     Carbon photoionization heating\n!\n!     1 eV on average per carbon ionization",
+     "t": "1 eV per carbon photoionization."
+    },
+    "Heating/gas-grain collisions": {
+     "v": "yes",
+     "s": "c3d_heatingfunctions_f90_244",
+     "q": "!     Gas-grain collisional heating\n!\n!     Use the treatment of Burke & Hollenbach, 1983, ApJ, 265, 223, and",
+     "t": "Burke & Hollenbach (1983); heats or cools depending on the dust temperature."
+    },
+    "Heating/turbulence heating": {
+     "v": "yes",
+     "s": "c3d_heatingfunctions_f90_214",
+     "q": "!     Supersonic turbulent decay heating",
+     "t": "Dissipation of supersonic turbulence (Black 1987), 5 pc scale length."
+    },
+    "Heating/chemical balance": {
+     "v": "yes",
+     "s": "c3d_heatingfunctions_f90_228",
+     "q": "!     Exothermic chemical reaction heating",
+     "t": "Exothermic reactions, identified automatically in the network."
+    },
+    "UV transfer/solved self-consistently": {
+     "v": "no",
+     "s": "bisbas12",
+     "q": "the radiative transfer of the FUV radiation into the model cloud is treated by considering only the attenuation by dust and neglecting the line scattering/diffusive terms by invoking the on-the-spot approximation",
+     "t": "Dust attenuation only (2012 paper; the code at this commit still attenuates with exp(−UV_fac·A_V))."
+    },
+    "UV transfer/simple exponential attenuation": {
+     "v": "yes",
+     "s": "c3d_uvfield_f90_95",
+     "q": "pdr(p)%UVfield = pdr(p)%UVfield + pdr(p)%rad_surface(j)*EXP(-pdr(p)%AV(j)*UV_fac)",
+     "t": "Per ray, with UV factor 3.02 by default."
+    },
+    "UV transfer/full RT in lines": {
+     "v": "no",
+     "s": "bisbas12",
+     "q": "the radiative transfer of the FUV radiation into the model cloud is treated by considering only the attenuation by dust and neglecting the line scattering/diffusive terms by invoking the on-the-spot approximation",
+     "t": "No line radiative transfer in the FUV."
+    },
+    "Dust/treatment of rad. transfer": {
+     "v": "no",
+     "s": "bisbas12",
+     "q": "the radiative transfer of the FUV radiation into the model cloud is treated by considering only the attenuation by dust and neglecting the line scattering/diffusive terms by invoking the on-the-spot approximation",
+     "t": "No dust radiative transfer; dust only attenuates the FUV."
+    },
+    "Dust/grain size distribution": {
+     "v": "yes",
+     "s": "c3d_config_mk_30",
+     "q": "#MRNDUST          : 1 - Mathis, Rumpl & Nordsieck (1977) grain size distribution\n#                       (n(a) ~ a^-3.5, 5 nm - 0.25 micron, 40 log-spaced bins)",
+     "t": "Optional MRN distribution (MRNDUST = 1); single grain size by default."
+    },
+    "Dust/extinction/scattering law": {
+     "v": "yes",
+     "s": "c3d_shield_f90_432",
+     "q": "!C     S!CATTER = attenuation factor describing the influence of\n!C               grain scattering on the FUV flux, dependening\n!C               on the total column density and wavelength of\n!C               light (assuming albedo=0.3 gscat=0.8)",
+     "t": "Wavelength-dependent dust attenuation for the H₂, CO and C photorates; other photorates use exp(−γA_V)."
+    },
+    "Dust/albedo": {
+     "v": "yes",
+     "s": "c3d_shield_f90_432",
+     "q": "!C     S!CATTER = attenuation factor describing the influence of\n!C               grain scattering on the FUV flux, dependening\n!C               on the total column density and wavelength of\n!C               light (assuming albedo=0.3 gscat=0.8)",
+     "t": "Fixed albedo 0.3."
+    },
+    "Dust/scattering law": {
+     "v": "yes",
+     "s": "c3d_shield_f90_432",
+     "q": "!C     S!CATTER = attenuation factor describing the influence of\n!C               grain scattering on the FUV flux, dependening\n!C               on the total column density and wavelength of\n!C               light (assuming albedo=0.3 gscat=0.8)",
+     "t": "Fixed asymmetry parameter g = 0.8."
+    },
+    "H₂ shielding/single line": {
+     "v": "yes",
+     "s": "c3d_shield_f90_17",
+     "q": "!C     DOPW     = Doppler linewidth (in Hz) of a typical transition\n!C                (assuming turbulent broadening with b=3 km/s)\n!C     RADW     = radiative linewidth (in Hz) of a typical transition\n!C     LAMBDA   = wavelength (in Å) of a typical transition",
+     "t": "Federman, Glassgold & Kwan (1979) fit built on one typical transition."
+    },
+    "CO shielding/shielding factors": {
+     "v": "yes",
+     "s": "c3d_shield_f90_104",
+     "q": "COPDRATE=K0*G0*COSHIELD(NCO,NH2)*SCATTER(AV,LAMBDA)",
+     "t": "van Dishoeck & Black (1988) table."
+    },
+    "Radiative transfer in cooling lines/escape probability": {
+     "v": "yes",
+     "s": "c3d_coolingfunctions_f90_67",
+     "q": "! Use the LVG (escape probability) method to determine the transition matrices and solve for the level populations",
+     "t": "Non-LTE level populations with a multi-ray (HEALPix) escape probability."
+    },
+    "Radiative transfer in cooling lines/IR pumping": {
+     "v": "yes",
+     "s": "c3d_escape_probability_f90_93",
+     "q": "BB_ij_dust = TMP2*(1.0D0/(EXP(HP*frequencies(ilevel,jlevel)/KB/DUST_TEMPERATURE)-1.D0)*EMISSIVITY)\nBB_ij = BB_ij + BB_ij_dust",
+     "t": "The background field includes dust emission as well as the CMB."
+    },
+    "Observational lines/self-consistent treatment with cooling": {
+     "v": "yes",
+     "s": "joss3d",
+     "q": "emissivities and level populations of the coolants considered. The latter can be further post-processes to construct synthetic observations",
+     "t": "Emission comes from the same level populations that set the cooling."
+    },
+    "Observational lines/escape probability": {
+     "v": "yes",
+     "s": "c3d_coolingfunctions_f90_67",
+     "q": "! Use the LVG (escape probability) method to determine the transition matrices and solve for the level populations",
+     "t": "Same escape-probability populations as the cooling."
+    },
+    "Observational lines/H₂": {
+     "v": "no",
+     "s": "c3d_params_dat_50",
+     "q": "12co.dat\t\t   !CO Do not change the following order\n12c+.dat\t\t   !CII\n12c.dat  \t\t   !CI\n16o.dat  \t\t   !OI",
+     "t": "Not at this commit (announced in the JOSS draft)."
+    },
+    "Observational lines/¹²CO": {
+     "v": "yes",
+     "s": "c3d_params_dat_50",
+     "q": "12co.dat\t\t   !CO Do not change the following order\n12c+.dat\t\t   !CII\n12c.dat  \t\t   !CI\n16o.dat  \t\t   !OI",
+     "t": "Default coolant; emission from its level populations."
+    },
+    "Observational lines/¹³CO": {
+     "v": "partial",
+     "s": "c3d_input_parameters_f90_104",
+     "q": "!followed by an isotope ratio (e.g. \"13co.dat 60\"), with an inline \"!...\"",
+     "t": "Optional coolant with an isotope ratio."
+    },
+    "Observational lines/[OI]": {
+     "v": "yes",
+     "s": "c3d_params_dat_50",
+     "q": "12co.dat\t\t   !CO Do not change the following order\n12c+.dat\t\t   !CII\n12c.dat  \t\t   !CI\n16o.dat  \t\t   !OI",
+     "t": "Default coolant; emission from its level populations."
+    },
+    "Observational lines/[CII]": {
+     "v": "yes",
+     "s": "c3d_params_dat_50",
+     "q": "12co.dat\t\t   !CO Do not change the following order\n12c+.dat\t\t   !CII\n12c.dat  \t\t   !CI\n16o.dat  \t\t   !OI",
+     "t": "Default coolant; emission from its level populations."
+    },
+    "Observational lines/[CI]": {
+     "v": "yes",
+     "s": "c3d_params_dat_50",
+     "q": "12co.dat\t\t   !CO Do not change the following order\n12c+.dat\t\t   !CII\n12c.dat  \t\t   !CI\n16o.dat  \t\t   !OI",
+     "t": "Default coolant; emission from its level populations."
+    },
+    "Observational lines/HCO⁺": {
+     "v": "partial",
+     "s": "c3d_hco_dat_2",
+     "q": "HCO+",
+     "t": "Optional: hco+.dat ships in chemfiles/."
+    },
+    "Observational lines/OH": {
+     "v": "partial",
+     "s": "c3d_oh_dat_2",
+     "q": "OH",
+     "t": "Optional: oh.dat ships in chemfiles/."
+    },
+    "Computed line properties/line center intensities": {
+     "v": "yes",
+     "s": "c3d_writeoutputs_f90_14",
+     "q": "write(6,'(A10,A15,A15,A15,A15)') 'Line', 'Freq.(GHz)', 'Tex (K)', 'tau', 'Tr (K)'",
+     "t": "The RT-tool post-processor gives line-centre radiation temperatures."
+    },
+    "Computed line properties/optical depths": {
+     "v": "yes",
+     "s": "c3d_writeoutputs_f90_14",
+     "q": "write(6,'(A10,A15,A15,A15,A15)') 'Line', 'Freq.(GHz)', 'Tex (K)', 'tau', 'Tr (K)'",
+     "t": "RT-tool reports line optical depths."
+    },
+    "Computed line properties/Gaussian line profile": {
+     "v": "yes",
+     "s": "c3d_opticaldepth_f90_13",
+     "q": "! Gaussian line-centre value of a profile normalised to unity in frequency:\n! phi(nu0) = 1/(sqrt(pi)*Delta nu_D), Delta nu_D = (nu/c)*sqrt(2kT/m + b_turb^2)\nphi = 1. / (sqrt(pi) * sigma)",
+     "t": "RT-tool uses a Gaussian profile with thermal and turbulent width."
+    },
+    "Computed line properties/turbulence included": {
+     "v": "yes",
+     "s": "c3d_opticaldepth_f90_13",
+     "q": "! Gaussian line-centre value of a profile normalised to unity in frequency:\n! phi(nu0) = 1/(sqrt(pi)*Delta nu_D), Delta nu_D = (nu/c)*sqrt(2kT/m + b_turb^2)\nphi = 1. / (sqrt(pi) * sigma)",
+     "t": "Line width includes the turbulent velocity."
+    },
+    "Output/abundance profile over (A_V/depth)": {
+     "v": "yes",
+     "s": "joss3d",
+     "q": "It outputs the abundance distribution of species of the given chemical network, gas and dust temperatures, local heating and cooling for all individual processes, as well as emissivities and level populations of the coolants considered.",
+     "t": "Abundances of all network species at every grid point."
+    },
+    "Output/column density over (A_V/depth)": {
+     "v": "yes",
+     "s": "c3d_writeoutputs_f90_50",
+     "q": "! tau at p+1: row p then holds tau through the same segment as Tr and N (and the last row the full slab)",
+     "t": "RT-tool writes column density along depth alongside T_R and τ."
+    },
+    "Output/temperature profile over (A_V/depth)": {
+     "v": "yes",
+     "s": "joss3d",
+     "q": "It outputs the abundance distribution of species of the given chemical network, gas and dust temperatures, local heating and cooling for all individual processes, as well as emissivities and level populations of the coolants considered.",
+     "t": "Gas and dust temperature at every grid point."
+    },
+    "Output/emitted intensities": {
+     "v": "yes",
+     "s": "joss3d",
+     "q": "It outputs the abundance distribution of species of the given chemical network, gas and dust temperatures, local heating and cooling for all individual processes, as well as emissivities and level populations of the coolants considered.",
+     "t": "Local emissivities per coolant; emergent intensities via RT-tool."
+    },
+    "Output/opacities at line center": {
+     "v": "yes",
+     "s": "c3d_opticaldepth_f90_13",
+     "q": "! Gaussian line-centre value of a profile normalised to unity in frequency:\n! phi(nu0) = 1/(sqrt(pi)*Delta nu_D), Delta nu_D = (nu/c)*sqrt(2kT/m + b_turb^2)\nphi = 1. / (sqrt(pi) * sigma)",
+     "t": "Optical depths are computed at line centre."
+    },
+    "Output/heating and cooling rates over (A_V/depth)": {
+     "v": "yes",
+     "s": "joss3d",
+     "q": "It outputs the abundance distribution of species of the given chemical network, gas and dust temperatures, local heating and cooling for all individual processes, as well as emissivities and level populations of the coolants considered.",
+     "t": "Each heating and cooling process at every grid point."
+    },
+    "Output/chemical rates over (A_V/depth)": {
+     "v": "yes",
+     "s": "c3d_config_mk_48",
+     "q": "#CHEMANALYSIS     : 1 - outputs chemical analysis per point (not recommended for 3D models)",
+     "t": "Optional (CHEMANALYSIS = 1)."
+    },
+    "Collisions/CO-H₂": {
+     "v": "yes",
+     "s": "c3d_12co_dat_95",
+     "q": "2 CO-pH2 from Yang et al. (2010)",
+     "t": "Collision partner in the shipped 12co.dat (LAMDA format)."
+    },
+    "Collisions/C⁺ - H₂": {
+     "v": "yes",
+     "s": "c3d_12c_dat_28",
+     "q": "2 C+ + p-H2 ! Flower & Launay (1977, J. Phys. B, 10, 3673)",
+     "t": "Collision partner in the shipped 12c+.dat (LAMDA format)."
+    },
+    "Collisions/C⁺ - e": {
+     "v": "yes",
+     "s": "c3d_12c_dat_66",
+     "q": "4 C+ + e ! Wilson & Bell (2002, MNRAS, 337, 1027) and Lennon et al. (1985, ApJ, 294, 200) + extrapolation to lower temperatures",
+     "t": "Collision partner in the shipped 12c+.dat (LAMDA format)."
+    },
+    "Collisions/C⁺ - H": {
+     "v": "yes",
+     "s": "c3d_12c_dat_85",
+     "q": "5 C+ + H ! Barinovs et al. (2005, ApJ, 620, 537)",
+     "t": "Collision partner in the shipped 12c+.dat (LAMDA format)."
+    },
+    "Collisions/C-H₂": {
+     "v": "yes",
+     "s": "c3d_12c_dat_26",
+     "q": "2 C + p-H2 ! Schroeder et al. (1991, J. Phys. B, 24, 2487)",
+     "t": "Collision partner in the shipped 12c.dat (LAMDA format)."
+    },
+    "Collisions/C-e": {
+     "v": "yes",
+     "s": "c3d_12c_dat_64",
+     "q": "4 C + e ! Johnson, Burke & Kingston (1987, J. Phys. B, 20, 2553) and Pequignot & Aldrovandi (1976, A&A, 50, 141) + extrapolation to lower temperatures",
+     "t": "Collision partner in the shipped 12c.dat (LAMDA format)."
+    },
+    "Collisions/C-H": {
+     "v": "yes",
+     "s": "c3d_12c_dat_83",
+     "q": "5 C + H ! Abrahamsson, Krems & Dalgarno (2007, ApJ, 654, 1171)",
+     "t": "Collision partner in the shipped 12c.dat (LAMDA format)."
+    },
+    "Collisions/C - He": {
+     "v": "yes",
+     "s": "c3d_12c_dat_102",
+     "q": "6 C + He ! Le Picard et al. (2002, J. Chem. Phys., 117, 10109)",
+     "t": "Collision partner in the shipped 12c.dat (LAMDA format)."
+    },
+    "Collisions/O - H₂": {
+     "v": "yes",
+     "s": "c3d_16o_dat_26",
+     "q": "2 O + p-H2 ! Jaquet et al. (1992, J. Phys. B, 25, 285)",
+     "t": "Collision partner in the shipped 16o.dat (LAMDA format)."
+    },
+    "Collisions/O - e": {
+     "v": "yes",
+     "s": "c3d_16o_dat_64",
+     "q": "4 O + e ! Bell, Berrington & Thomas (1998, MNRAS, 293, L83) and Zatsarinny & Tayal (2003, ApJS, 148, 575) + extrapolation to lower temperatures",
+     "t": "Collision partner in the shipped 16o.dat (LAMDA format)."
+    },
+    "Collisions/O - H": {
+     "v": "yes",
+     "s": "c3d_16o_dat_83",
+     "q": "5 O + H ! Abrahamsson, Krems & Dalgarno (2007, ApJ, 654, 1171) and Krems, Jamieson & Dalgarno (2006, ApJ, 647, 1531) + extrapolation to lower temperatures",
+     "t": "Collision partner in the shipped 16o.dat (LAMDA format)."
+    },
+    "Collisions/O - He": {
+     "v": "yes",
+     "s": "c3d_16o_dat_102",
+     "q": "6 O + He ! Monteiro & Flower (1987, MNRAS, 228, 101) + extrapolation from Pequignot (1990, A&A, 231, 499)",
+     "t": "Collision partner in the shipped 16o.dat (LAMDA format)."
+    },
+    "Collisions/O - H⁺": {
+     "v": "yes",
+     "s": "c3d_16o_dat_121",
+     "q": "7 O + H+ ! Chambaud et al. (1980, J. Phys. B, 13, 4205) + extrapolation from Pequignot (1990, A&A, 231, 499)",
+     "t": "Collision partner in the shipped 16o.dat (LAMDA format)."
+    }
+   },
+   "uclchem": {
+    "Geometry/spherical": {
+     "v": "partial",
+     "s": "cuc_defaultparameters_f90_26",
+     "q": "REAL(dp) :: rout=0.05 !Outer radius of cloud being modeled in pc.\nREAL(dp) :: rin=0.0 !Minimum radial distance from cloud center to consider.\nREAL(dp) :: baseAv=2.0 !Extinction at cloud edge, Av of a parcel at rout.\nINTEGER :: points=1 !Number of gas parcels equally spaced between rin to rout to consider",
+     "t": "Gas parcels placed radially between rin and rout of a cloud; each is attenuated by the column to the outer edge."
+    },
+    "Geometry/circumstellar disc": {
+     "v": "partial",
+     "s": "vermarien26",
+     "q": "ranging in context from extra-galactic to protoplanetary disk scales.",
+     "t": "Applications reach disk scales; no disk geometry is described."
+    },
+    "Density/homogeneous": {
+     "v": "yes",
+     "s": "cuc_defaultparameters_f90_20",
+     "q": "REAL(dp) :: initialDens=1.00d2 !Initial gas density in H nuclei per cm$^{-3}$ for all gas parcels in model.",
+     "t": "Uniform initial density for all gas parcels."
+    },
+    "Density/density-law": {
+     "v": "yes",
+     "s": "cuc_defaultparameters_f90_34",
+     "q": "REAL(dp) :: density_power_index=2.0 !Power-law index for density profile: n(r) = n0/(1 + (r/density_scale_radius)^density_power_index)",
+     "t": "Power-law radial profile for 1D models."
+    },
+    "Density/time dependent": {
+     "v": "yes",
+     "s": "cuc_defaultparameters_f90_46",
+     "q": "LOGICAL :: freefall=.False. !Controls whether models density increases following freefall equation.",
+     "t": "Freefall collapse; shock and post-processing models also vary density in time."
+    },
+    "Radiation/Habing field": {
+     "v": "yes",
+     "s": "cuc_defaultparameters_f90_24",
+     "q": "REAL(dp) :: radfield=1.0 !Interstellar radiation field in Habing",
+     "t": "Field strength is given in Habing units."
+    },
+    "Radiation/optional star": {
+     "v": "yes",
+     "s": "cuc_defaultparameters_f90_36",
+     "q": "REAL(dp) :: lum_star=1.00d6 !unit of Lsun, bolometric luminosity of the central source\nREAL(dp) :: temp_star=4.50d4 !unit of K, temperature of the central source",
+     "t": "Central source for the 1D hot-core model."
+    },
+    "Radiation/external radiation source": {
+     "v": "yes",
+     "s": "vermarien26",
+     "q": "By default, the visual extinction is computed based on an external radiation field",
+     "t": "External field, attenuated by the column to the cloud edge."
+    },
+    "Radiation/internal radiation source": {
+     "v": "yes",
+     "s": "vermarien26",
+     "q": "alternative one-dimensional model that accounts for both internal and external radiation for a typical collapse and protostellar model sequence",
+     "t": "A 4.0 model adds internal radiation for collapse and protostellar sequences."
+    },
+    "Chemistry/time-dependent chemistry": {
+     "v": "yes",
+     "s": "vermarien26",
+     "q": "The framework consists of a core routine that solves gas-grain chemical reaction networks as a function of time",
+     "t": "Rate equations integrated in time."
+    },
+    "Chemistry/other database": {
+     "v": "yes",
+     "s": "cuc_user_settings_yaml_5",
+     "q": "database_reaction_file: data/databases/umist22.csv\ndatabase_reaction_type: UMIST\n# database_reaction_file : data/databases/gas_reactions_kida.uva.2024.in",
+     "t": "UMIST22 by default; KIDA is an alternative."
+    },
+    "Chemistry/variable number of species": {
+     "v": "yes",
+     "s": "cuc_user_settings_yaml_2",
+     "q": "species_file: data/default/default_species.csv",
+     "t": "Networks are built with MakeRates from a user species list."
+    },
+    "Chemistry/– number of species": {
+     "v": "yes",
+     "s": "cuc_f2py_constants_f90_4",
+     "q": "INTEGER, PARAMETER :: nspec=335, nReac=3421 !Generated by makerates",
+     "t": "Network compiled at this commit: 335 species (gas and ice), 3421 reactions.",
+     "d": "335"
+    },
+    "Chemistry/PAH's included": {
+     "v": "partial",
+     "s": "cuc_defaultparameters_f90_128",
+     "q": "REAL(dp) :: fpah=0.0 !Total initial abundance of PAHs.",
+     "t": "A PAH abundance parameter exists, but the default network has no PAH species."
+    },
+    "Chemistry/freeze-out on grains included": {
+     "v": "yes",
+     "s": "cuc_defaultparameters_f90_44",
+     "q": "REAL(dp) :: freezeFactor=1.0 !Modify freeze out rate of gas parcels by this factor.",
+     "t": "Freeze-out onto grains, with a scaling factor."
+    },
+    "Chemistry/H₂ formation on grains": {
+     "v": "yes",
+     "s": "vermarien26",
+     "q": "In order to model the formation of molecular hydrogen on the grains, two updated models are available in the framework.",
+     "t": "Cazaux & Tielens or an alternative treatment."
+    },
+    "Chemistry/formation of other molecules on grains": {
+     "v": "yes",
+     "s": "vermarien26",
+     "q": "The chemistry is solved with a rate-equation formalism, and includes a three phase description, namely gas phase, ice surface and bulk ice.",
+     "t": "Surface and bulk-ice reactions."
+    },
+    "Chemistry/desorption mechanisms included": {
+     "v": "yes",
+     "s": "cuc_defaultparameters_f90_48",
+     "q": "LOGICAL :: desorb=.True. !Toggles all non-thermal desoprtion processes on or off.",
+     "t": "Non-thermal (H₂ formation, cosmic rays, UV, chemical) and thermal desorption."
+    },
+    "Chemistry/– thermal desorption": {
+     "v": "yes",
+     "s": "cuc_defaultparameters_f90_53",
+     "q": "LOGICAL :: thermdesorb=.True. !Toggle continuous thermal desorption.",
+     "t": "Continuous thermal desorption, on by default."
+    },
+    "Chemistry/– photoevaporation": {
+     "v": "yes",
+     "s": "cuc_defaultparameters_f90_51",
+     "q": "LOGICAL :: uvdesorb=.True. !Individually toggle non-thermal desorption due to uv photons.",
+     "t": "UV photodesorption."
+    },
+    "Chemistry/– CR spot heating": {
+     "v": "yes",
+     "s": "vermarien26",
+     "q": "Species can be desorbed via direct cosmic ray heating",
+     "t": "Desorption by direct cosmic-ray heating (Roberts et al. 2007)."
+    },
+    "Chemistry/metallicity included": {
+     "v": "yes",
+     "s": "cuc_defaultparameters_f90_111",
+     "q": "REAL(dp) :: metallicity=1.0 !Scale the abundances of all elements heavier than He by this factor.",
+     "t": "Scales all elements heavier than He."
+    },
+    "Isotopomers/¹³C": {
+     "v": "partial",
+     "s": "vermarien26",
+     "q": "Support for other elements and isotopes … is present, but their initial abundances are set to zero because these are not covered within the default reaction network.",
+     "t": "An initial ¹³C abundance can be set (f13c), but the default network has no ¹³C species."
+    },
+    "Isotopomers/¹⁸O": {
+     "v": "partial",
+     "s": "vermarien26",
+     "q": "Support for other elements and isotopes … is present, but their initial abundances are set to zero because these are not covered within the default reaction network.",
+     "t": "An initial ¹⁸O abundance can be set (f18O), but the default network has no ¹⁸O species."
+    },
+    "Isotopomers/D": {
+     "v": "partial",
+     "s": "vermarien26",
+     "q": "Support for other elements and isotopes … is present, but their initial abundances are set to zero because these are not covered within the default reaction network.",
+     "t": "An initial D abundance can be set (fd), but the default network has no deuterated species."
+    },
+    "Thermal balance/fixed temperature": {
+     "v": "yes",
+     "s": "cuc_defaultparameters_f90_72",
+     "q": "LOGICAL :: heatingFlag=.false. !If True, heating is applied to the gas parcels.",
+     "t": "Temperature is an input by default."
+    },
+    "Thermal balance/temperature determined from energy balance": {
+     "v": "partial",
+     "s": "cuc_defaultparameters_f90_72",
+     "q": "LOGICAL :: heatingFlag=.false. !If True, heating is applied to the gas parcels.",
+     "t": "Optional heating and cooling solver, off by default; it evolves dT/dt rather than imposing equilibrium."
+    },
+    "Cooling/gas-grain cooling": {
+     "v": "yes",
+     "s": "cuc_heating_f90_25",
+     "q": "! 9 = Gas-Grain Collisional Heating/Cooling",
+     "t": "Applies when heatingFlag is on (off by default)."
+    },
+    "Cooling/chemical balance": {
+     "v": "yes",
+     "s": "vermarien26",
+     "q": "In order to support the effect of reactions heating or cooling the system, we optionally include this term in the framework",
+     "t": "Applies when heatingFlag is on (off by default)."
+    },
+    "Cooling/[OI] lines": {
+     "v": "yes",
+     "s": "cuc_f2py_constants_f90_16",
+     "q": "CHARACTER(LEN=15), PARAMETER :: coolantFiles(NCOOLANTS)=(/\"ly-a.dat       \",\"12c+_nometa.dat\",\"16o.dat        \",\"12c.dat        \",\"12co.dat       \",\"p-h2.dat       \",\"o-h2.dat       \"/)\nCHARACTER(LEN=4), PARAMETER :: coolantNames(NCOOLANTS)=(/\"H   \",\"C+  \",\"O   \",\"C   \",\"CO  \",\"p-H2\",\"o-H2\"/)",
+     "t": "Default coolant. Applies when heatingFlag is on (off by default)."
+    },
+    "Cooling/¹²CO rotational lines": {
+     "v": "yes",
+     "s": "cuc_f2py_constants_f90_16",
+     "q": "CHARACTER(LEN=15), PARAMETER :: coolantFiles(NCOOLANTS)=(/\"ly-a.dat       \",\"12c+_nometa.dat\",\"16o.dat        \",\"12c.dat        \",\"12co.dat       \",\"p-h2.dat       \",\"o-h2.dat       \"/)\nCHARACTER(LEN=4), PARAMETER :: coolantNames(NCOOLANTS)=(/\"H   \",\"C+  \",\"O   \",\"C   \",\"CO  \",\"p-H2\",\"o-H2\"/)",
+     "t": "Default coolant. Applies when heatingFlag is on (off by default)."
+    },
+    "Cooling/[CII] line": {
+     "v": "yes",
+     "s": "cuc_f2py_constants_f90_16",
+     "q": "CHARACTER(LEN=15), PARAMETER :: coolantFiles(NCOOLANTS)=(/\"ly-a.dat       \",\"12c+_nometa.dat\",\"16o.dat        \",\"12c.dat        \",\"12co.dat       \",\"p-h2.dat       \",\"o-h2.dat       \"/)\nCHARACTER(LEN=4), PARAMETER :: coolantNames(NCOOLANTS)=(/\"H   \",\"C+  \",\"O   \",\"C   \",\"CO  \",\"p-H2\",\"o-H2\"/)",
+     "t": "Default coolant. Applies when heatingFlag is on (off by default)."
+    },
+    "Cooling/[CI] lines": {
+     "v": "yes",
+     "s": "cuc_f2py_constants_f90_16",
+     "q": "CHARACTER(LEN=15), PARAMETER :: coolantFiles(NCOOLANTS)=(/\"ly-a.dat       \",\"12c+_nometa.dat\",\"16o.dat        \",\"12c.dat        \",\"12co.dat       \",\"p-h2.dat       \",\"o-h2.dat       \"/)\nCHARACTER(LEN=4), PARAMETER :: coolantNames(NCOOLANTS)=(/\"H   \",\"C+  \",\"O   \",\"C   \",\"CO  \",\"p-H2\",\"o-H2\"/)",
+     "t": "Default coolant. Applies when heatingFlag is on (off by default)."
+    },
+    "Cooling/OH rotational lines": {
+     "v": "partial",
+     "s": "vermarien26",
+     "q": "We include a range of molecules up to CH3OH, listed in … By default, only the default species from UCLPDR are used as a coolant: H, C+, C, O, o-H2, p-H2, CO.",
+     "t": "OH is in the optional coolant list (paper table of coolants), not a default."
+    },
+    "Cooling/H₂ rotational lines": {
+     "v": "yes",
+     "s": "cuc_f2py_constants_f90_16",
+     "q": "CHARACTER(LEN=15), PARAMETER :: coolantFiles(NCOOLANTS)=(/\"ly-a.dat       \",\"12c+_nometa.dat\",\"16o.dat        \",\"12c.dat        \",\"12co.dat       \",\"p-h2.dat       \",\"o-h2.dat       \"/)\nCHARACTER(LEN=4), PARAMETER :: coolantNames(NCOOLANTS)=(/\"H   \",\"C+  \",\"O   \",\"C   \",\"CO  \",\"p-H2\",\"o-H2\"/)",
+     "t": "p-H₂ and o-H₂ are default coolants. Applies when heatingFlag is on (off by default)."
+    },
+    "Cooling/[OI] 6300 Å metastable lines": {
+     "v": "yes",
+     "s": "cuc_16o_dat_11",
+     "q": "4    15867.862     5.0  1_D_2",
+     "t": "The shipped O file at this commit has the ¹D₂ level (the 4.0 paper table lists 3 levels). Applies when heatingFlag is on (off by default)."
+    },
+    "Cooling/Ly α metastable lines": {
+     "v": "yes",
+     "s": "cuc_heating_f90_280",
+     "q": "!  Calculate the cooling rate due to the Lyman-alpha emission for each particle\n!  using the analytical expression of Spitzer (1978) neglecting photon trapping",
+     "t": "Lyman-α cooling. Applies when heatingFlag is on (off by default)."
+    },
+    "Cooling/H₂ (rot-vib)": {
+     "v": "yes",
+     "s": "cuc_p_h2_dat_13",
+     "q": "6     4161.140000    1.0         0 1",
+     "t": "The H₂ coolant files include v = 1 and higher levels. Applies when heatingFlag is on (off by default)."
+    },
+    "Heating/H₂ vibrational deexcitation": {
+     "v": "yes",
+     "s": "cuc_heating_f90_196",
+     "q": "!H2VibrationalCooling is handled by heating FUV pumping function",
+     "t": "Hollenbach & McKee (1979) FUV pumping term. Applies when heatingFlag is on (off by default)."
+    },
+    "Heating/H₂ dissociation": {
+     "v": "yes",
+     "s": "cuc_heating_f90_20",
+     "q": "! 4 = H2 Photodissociation Heating",
+     "t": "Applies when heatingFlag is on (off by default)."
+    },
+    "Heating/H₂ formation": {
+     "v": "yes",
+     "s": "cuc_heating_f90_19",
+     "q": "! 3 = H2 Formation Heating",
+     "t": "Applies when heatingFlag is on (off by default)."
+    },
+    "Heating/CR heating": {
+     "v": "yes",
+     "s": "cuc_heating_f90_23",
+     "q": "! 7 = Cosmic Ray Heating",
+     "t": "Applies when heatingFlag is on (off by default)."
+    },
+    "Heating/PE heating": {
+     "v": "yes",
+     "s": "cuc_heating_f90_17",
+     "q": "! 1 = Photoelectric - Bakes method\n! 2 = Photoelectric - Weingartner method",
+     "t": "Bakes & Tielens (default) or Weingartner & Draine. Applies when heatingFlag is on (off by default)."
+    },
+    "Heating/PAH heating": {
+     "v": "yes",
+     "s": "cuc_heating_f90_430",
+     "q": "! !  Grain + PAH photoelectric heating (with graphitic and silicate grains)",
+     "t": "Applies when heatingFlag is on (off by default)."
+    },
+    "Heating/photoionization": {
+     "v": "yes",
+     "s": "cuc_heating_f90_22",
+     "q": "! 6 = Carbon Ionization Heating",
+     "t": "Carbon only. Applies when heatingFlag is on (off by default)."
+    },
+    "Heating/– carbon ionization heating": {
+     "v": "yes",
+     "s": "cuc_heating_f90_22",
+     "q": "! 6 = Carbon Ionization Heating",
+     "t": "Applies when heatingFlag is on (off by default)."
+    },
+    "Heating/gas-grain collisions": {
+     "v": "yes",
+     "s": "cuc_heating_f90_25",
+     "q": "! 9 = Gas-Grain Collisional Heating/Cooling",
+     "t": "Applies when heatingFlag is on (off by default)."
+    },
+    "Heating/turbulence heating": {
+     "v": "yes",
+     "s": "cuc_heating_f90_24",
+     "q": "! 8 = Turbulent Heating",
+     "t": "Applies when heatingFlag is on (off by default)."
+    },
+    "Heating/chemical balance": {
+     "v": "yes",
+     "s": "vermarien26",
+     "q": "In order to support the effect of reactions heating or cooling the system, we optionally include this term in the framework",
+     "t": "Applies when heatingFlag is on (off by default)."
+    },
+    "UV transfer/solved self-consistently": {
+     "v": "no",
+     "s": "cuc_chemistry_f90_300",
+     "q": "radfield*EXP(-UV_FAC*av(dstep)) + radfield_internal(dstep)*EXP(-UV_FAC*av_internal(dstep)), &",
+     "t": "The UV field is attenuated as exp(−3.02 A_V); there is no FUV radiative transfer."
+    },
+    "UV transfer/simple exponential attenuation": {
+     "v": "yes",
+     "s": "cuc_chemistry_f90_300",
+     "q": "radfield*EXP(-UV_FAC*av(dstep)) + radfield_internal(dstep)*EXP(-UV_FAC*av_internal(dstep)), &",
+     "t": "Field attenuated as exp(−3.02 A_V)."
+    },
+    "Dust/extinction/scattering law": {
+     "v": "yes",
+     "s": "cuc_photoreactions_f90_132",
+     "q": "!calculate the influence of dust extinction (g=0.8, omega=0.3)\n!wagenblast&hartquist, mnras237, 1019 (1989)",
+     "t": "Wagenblast & Hartquist (1989) scattering attenuation for the H₂ and CO photorates."
+    },
+    "Dust/albedo": {
+     "v": "yes",
+     "s": "cuc_defaultparameters_f90_168",
+     "q": "REAL(dp) :: omega=0.5 !Dust grain albedo.",
+     "t": "Albedo parameter (0.5 by default; the shielding routine uses 0.3)."
+    },
+    "Dust/scattering law": {
+     "v": "yes",
+     "s": "cuc_photoreactions_f90_132",
+     "q": "!calculate the influence of dust extinction (g=0.8, omega=0.3)\n!wagenblast&hartquist, mnras237, 1019 (1989)",
+     "t": "g = 0.8."
+    },
+    "H₂ shielding/single line": {
+     "v": "yes",
+     "s": "cuc_photoreactions_f90_89",
+     "q": "!  H2 line self-shielding, adopting the treatment of\n!  Federman, Glassgold & Kwan (1979, ApJ, 227, 466)",
+     "t": "Federman, Glassgold & Kwan (1979)."
+    },
+    "CO shielding/shielding factors": {
+     "v": "yes",
+     "s": "cuc_photoreactions_f90_29",
+     "q": "!  12CO line shielding data from van Dishoeck & Black (1988, ApJ, 334, 771, Table 5)",
+     "t": "van Dishoeck & Black (1988) table."
+    },
+    "Radiative transfer in cooling lines/escape probability": {
+     "v": "yes",
+     "s": "cuc_coolant_module_f90_832",
+     "q": "!  using the escape probability formalism to determine the local field.",
+     "t": "Applies when heatingFlag is on (off by default)."
+    },
+    "Radiative transfer in cooling lines/IR pumping": {
+     "v": "yes",
+     "s": "cuc_coolant_module_f90_881",
+     "q": "B_ij_DUST=(2*HP*COOLANT%FREQUENCY(I,J)**3)/(C**2)/(EXP(HP*COOLANT%FREQUENCY(I,J)/(K_BOLTZ*dustTemp))-1.D0)*dustEmissivity",
+     "t": "Dust emission is part of the background field. Applies when heatingFlag is on (off by default)."
+    },
+    "Output/abundance profile over (A_V/depth)": {
+     "v": "partial",
+     "s": "cuc_defaultparameters_f90_80",
+     "q": "CHARACTER(256) :: outputFile=\"\" !File to write full output of UCLCHEM. This includes physical parameter values and all abundances at every time step.",
+     "t": "Output is per time step for each gas parcel; depth profiles need a multi-point (1D) model."
+    },
+    "Output/temperature profile over (A_V/depth)": {
+     "v": "partial",
+     "s": "cuc_defaultparameters_f90_80",
+     "q": "CHARACTER(256) :: outputFile=\"\" !File to write full output of UCLCHEM. This includes physical parameter values and all abundances at every time step.",
+     "t": "Output is per time step for each gas parcel; depth profiles need a multi-point (1D) model."
+    },
+    "Output/heating and cooling rates over (A_V/depth)": {
+     "v": "partial",
+     "s": "cuc_defaultparameters_f90_84",
+     "q": "CHARACTER(256) :: heatingFile=\"\" !File to write heating and cooling rates at each timestep.",
+     "t": "Output is per time step for each gas parcel; depth profiles need a multi-point (1D) model."
+    },
+    "Output/chemical rates over (A_V/depth)": {
+     "v": "partial",
+     "s": "cuc_defaultparameters_f90_83",
+     "q": "CHARACTER(256) :: ratesFile=\"\" !File to write reaction rates (flux) at each timestep. This includes physical parameter values.",
+     "t": "Output is per time step for each gas parcel; depth profiles need a multi-point (1D) model."
+    },
+    "Collisions/H₂-H": {
+     "v": "yes",
+     "s": "cuc_p_h2_dat_699",
+     "q": "5 pH2-H from Flower & Roueff (1998; BASECOL database) + extrapolation to lower and higher temperatures from Le Bourlot et al. (1999)",
+     "t": "Collision partner in p-h2.dat, a default coolant. Applies when heatingFlag is on (off by default)."
+    },
+    "Collisions/H₂ - H₂": {
+     "v": "yes",
+     "s": "cuc_p_h2_dat_159",
+     "q": "2 pH2-pH2 from Flower & Roueff (1998; BASECOL database) + extrapolation to lower and higher temperatures from Le Bourlot et al. (1999)",
+     "t": "Collision partner in p-h2.dat, a default coolant. Applies when heatingFlag is on (off by default)."
+    },
+    "Collisions/CO-H₂": {
+     "v": "yes",
+     "s": "cuc_12co_dat_95",
+     "q": "2 CO-pH2 from Yang et al. (2010)",
+     "t": "Collision partner in 12co.dat, a default coolant. Applies when heatingFlag is on (off by default)."
+    },
+    "Collisions/C⁺ - H₂": {
+     "v": "yes",
+     "s": "cuc_12c_nometa_dat_17",
+     "q": "2 C+ + p-H2 ! Flower & Launay (1977, J. Phys. B, 10, 3673)",
+     "t": "Collision partner in 12c+_nometa.dat, a default coolant. Applies when heatingFlag is on (off by default)."
+    },
+    "Collisions/C⁺ - e": {
+     "v": "yes",
+     "s": "cuc_12c_nometa_dat_37",
+     "q": "4 C+ + e ! Wilson & Bell (2002, MNRAS, 337, 1027) and Lennon et al. (1985, ApJ, 294, 200) + extrapolation to lower temperatures",
+     "t": "Collision partner in 12c+_nometa.dat, a default coolant. Applies when heatingFlag is on (off by default)."
+    },
+    "Collisions/C⁺ - H": {
+     "v": "yes",
+     "s": "cuc_12c_nometa_dat_47",
+     "q": "5 C+ + H ! Barinovs et al. (2005, ApJ, 620, 537)",
+     "t": "Collision partner in 12c+_nometa.dat, a default coolant. Applies when heatingFlag is on (off by default)."
+    },
+    "Collisions/C-H₂": {
+     "v": "yes",
+     "s": "cuc_12c_dat_26",
+     "q": "2 C + p-H2 ! Schroeder et al. (1991, J. Phys. B, 24, 2487)",
+     "t": "Collision partner in 12c.dat, a default coolant. Applies when heatingFlag is on (off by default)."
+    },
+    "Collisions/C-e": {
+     "v": "yes",
+     "s": "cuc_12c_dat_64",
+     "q": "4 C + e ! Johnson, Burke & Kingston (1987, J. Phys. B, 20, 2553) and Pequignot & Aldrovandi (1976, A&A, 50, 141) + extrapolation to lower temperatures",
+     "t": "Collision partner in 12c.dat, a default coolant. Applies when heatingFlag is on (off by default)."
+    },
+    "Collisions/C-H": {
+     "v": "yes",
+     "s": "cuc_12c_dat_83",
+     "q": "5 C + H ! Abrahamsson, Krems & Dalgarno (2007, ApJ, 654, 1171)",
+     "t": "Collision partner in 12c.dat, a default coolant. Applies when heatingFlag is on (off by default)."
+    },
+    "Collisions/C - He": {
+     "v": "yes",
+     "s": "cuc_12c_dat_102",
+     "q": "6 C + He ! Le Picard et al. (2002, J. Chem. Phys., 117, 10109)",
+     "t": "Collision partner in 12c.dat, a default coolant. Applies when heatingFlag is on (off by default)."
+    },
+    "Collisions/O - H₂": {
+     "v": "yes",
+     "s": "cuc_16o_dat_26",
+     "q": "2 O + p-H2 ! Jaquet et al. (1992, J. Phys. B, 25, 285)",
+     "t": "Collision partner in 16o.dat, a default coolant. Applies when heatingFlag is on (off by default)."
+    },
+    "Collisions/O - e": {
+     "v": "yes",
+     "s": "cuc_16o_dat_64",
+     "q": "4 O + e ! Bell, Berrington & Thomas (1998, MNRAS, 293, L83) and Zatsarinny & Tayal (2003, ApJS, 148, 575) + extrapolation to lower temperatures",
+     "t": "Collision partner in 16o.dat, a default coolant. Applies when heatingFlag is on (off by default)."
+    },
+    "Collisions/O - H": {
+     "v": "yes",
+     "s": "cuc_16o_dat_83",
+     "q": "5 O + H ! Abrahamsson, Krems & Dalgarno (2007, ApJ, 654, 1171) and Krems, Jamieson & Dalgarno (2006, ApJ, 647, 1531) + extrapolation to lower temperatures",
+     "t": "Collision partner in 16o.dat, a default coolant. Applies when heatingFlag is on (off by default)."
+    },
+    "Collisions/O - He": {
+     "v": "yes",
+     "s": "cuc_16o_dat_102",
+     "q": "6 O + He ! Monteiro & Flower (1987, MNRAS, 228, 101) + extrapolation from Pequignot (1990, A&A, 231, 499)",
+     "t": "Collision partner in 16o.dat, a default coolant. Applies when heatingFlag is on (off by default)."
+    },
+    "Collisions/O - H⁺": {
+     "v": "yes",
+     "s": "cuc_16o_dat_121",
+     "q": "7 O + H+ ! Chambaud et al. (1980, J. Phys. B, 13, 4205) + extrapolation from Pequignot (1990, A&A, 231, 499)",
+     "t": "Collision partner in 16o.dat, a default coolant. Applies when heatingFlag is on (off by default)."
+    }
+   }
+  }
+ }
 }
 </script>
 
@@ -1490,16 +4032,18 @@ $('#gform').addEventListener('submit',async e=>{e.preventDefault(); if(!db) retu
   $('#g-note').textContent='saving…'; try{ await db.collection('groups').add(doc); $('#gform').reset(); $('#g-note').textContent=''; toast('Group added'); }catch(err){ $('#g-note').textContent=err&&err.code==='invalid_argument'?'You cannot write to this board.':'Could not save.'; } });
 
 // ---------- advisor + codes (data: #pdr-kb)
-/* advisor-core:start  (pure; extracted and run by advisor.test.mjs) */
-const WEIGHT={yes:2,partial:1,no:-4}; // "not documented" scores 0: silence in the sources is not a "no"
-function needsFrom(kb,answers){const out=[];
-  kb.questions.forEach(q=>(answers[q.id]||[]).forEach(id=>{const o=q.opts.find(o=>o[0]===id); if(o) o[2].forEach(k=>{if(!out.includes(k)) out.push(k);});}));
-  return out;}
-function scoreCodes(kb,need){
-  return kb.codes.map(c=>{const by={}; c.claims.forEach(x=>{by[x.cap]=x;});
-    const rows=need.map(k=>({cap:k,claim:by[k]||null,v:by[k]?by[k].v:'none'}));
-    return {code:c,rows,score:rows.reduce((s,r)=>s+(WEIGHT[r.v]||0),0),nos:rows.filter(r=>r.v==='no').length};
-  }).sort((a,b)=>b.score-a.score||a.nos-b.nos||a.code.name.localeCompare(b.code.name));}
+/* advisor-core:start  (pure; extracted and run by advisor.test.mjs). No ranking: codes are always alphabetical. */
+function norm(s){return String(s||'').normalize('NFKD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[‐-―−]/g,'-');}
+function termRe(t){return new RegExp('(^|[^a-z0-9])'+norm(t).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?=$|[^a-z0-9])');}
+function byName(codes){return codes.slice().sort((a,b)=>a.name.localeCompare(b.name));}
+function detectNeeds(kb,text){const t=norm(text);
+  return Object.keys(kb.caps).map(cap=>({cap,hits:kb.vocab[cap].terms.filter(w=>termRe(w).test(t))})).filter(x=>x.hits.length);}
+function byNeed(kb,caps){const codes=byName(kb.codes);
+  return caps.map(cap=>({cap,rows:codes.map(code=>({code,claim:code.claims.find(x=>x.cap===cap)||null}))}));}
+function findMentions(kb,term){const n=norm(term).trim(); if(n.length<2) return [];
+  return byName(kb.codes).map(code=>({code,items:[
+    ...code.facts.filter(([k,v,s,q])=>norm(k+' '+v+' '+q).includes(n)).map(([k,v,s,q])=>({label:k,text:v,s,q})),
+    ...code.claims.filter(x=>norm(x.t+' '+x.q+' '+(x.code?x.code.q:'')).includes(n)).map(x=>({label:kb.caps[x.cap],text:x.t,s:x.s,q:x.q,code:x.code,v:x.v}))]})).filter(r=>r.items.length);}
 /* advisor-core:end */
 let KB=null; try{KB=JSON.parse($('#pdr-kb').textContent);}catch(e){}
 const MK={yes:['●','yes'],partial:['◐','partly'],no:['○','no'],none:['–','not documented']};
@@ -1512,45 +4056,83 @@ function evidence(sid,q){const S=KB.sources[sid]; const d=el('details','ev');
   const p=el('div','src'); p.append(document.createTextNode(S.cite+'. '),link(S.url,'Open source'));
   if(S.doi){p.append(document.createTextNode(' · ')); p.append(link('https://doi.org/'+S.doi,'doi:'+S.doi));}
   d.append(p); return d;}
-function advAnswers(){const a={}; KB.questions.forEach(q=>{a[q.id]=[...document.querySelectorAll('#adv-form input[name="'+q.id+'"]:checked')].map(i=>i.value);}); return a;}
-function buildAdvisor(){const f=$('#adv-form'); let saved={}; try{saved=JSON.parse(localStorage.getItem('prb.adv')||'{}');}catch(e){}
-  KB.questions.forEach(q=>{const fs=el('fieldset'); fs.append(el('legend','',q.q)); if(q.hint) fs.append(el('p','hint',q.hint));
-    const box=el('div','opts'); q.opts.forEach(o=>{const l=el('label','opt'); const i=el('input'); i.type=q.type; i.name=q.id; i.value=o[0]; i.checked=(saved[q.id]||[]).includes(o[0]); l.append(i,el('span','',o[1])); box.append(l);});
+// Guide state: free text, extra keywords, needs added by chip, detected needs switched off by the user.
+let G={text:'',kw:'',add:[],off:[]};
+function guideNeeds(){const det=detectNeeds(KB,G.text).filter(x=>!G.off.includes(x.cap)); const hits={}; det.forEach(x=>{hits[x.cap]=x.hits;});
+  G.add.forEach(c=>{if(!hits[c]) hits[c]=[];}); return Object.keys(KB.caps).filter(c=>hits[c]).map(cap=>({cap,hits:hits[cap]}));}
+function saveGuide(){try{localStorage.setItem('prb.guide',JSON.stringify(G));}catch(e){}}
+function toggleNeed(cap){const on=guideNeeds().some(x=>x.cap===cap);
+  if(on){G.add=G.add.filter(c=>c!==cap); if(!G.off.includes(cap)) G.off.push(cap);}
+  else{G.off=G.off.filter(c=>c!==cap); if(!detectNeeds(KB,G.text).some(x=>x.cap===cap)) G.add.push(cap);}
+  renderAdvice();}
+function buildAdvisor(){const f=$('#adv-form'); try{G=Object.assign(G,JSON.parse(localStorage.getItem('prb.guide')||'{}'));}catch(e){}
+  const tl=el('label','full','Describe your problem'); const ta=el('textarea'); ta.id='adv-text'; ta.rows=6; ta.value=G.text;
+  ta.placeholder='e.g. I want to model the X-ray dominated region around an AGN and compare with CO line intensities; abundances at a chemical age of 1e5 yr matter.';
+  tl.append(ta); f.append(tl);
+  const kl=el('label','full','Extra keywords '); kl.append(el('span','hint','comma-separated; searched in every fact, claim and quoted passage, including code'));
+  const ki=el('input'); ki.type='text'; ki.id='adv-kw'; ki.value=G.kw; ki.placeholder='e.g. PAH, Padovani, self-shielding'; kl.append(ki); f.append(kl);
+  let tm; const typed=()=>{clearTimeout(tm); tm=setTimeout(()=>{G.text=ta.value; G.kw=ki.value; renderAdvice();},250);};
+  ta.addEventListener('input',typed); ki.addEventListener('input',typed);
+  f.append(el('h2','sub','What we read in your text'),Object.assign(el('div','chips'),{id:'adv-needs'}));
+  f.append(el('h2','sub','Topics you can add'),el('p','hint','Not sure which words to use? Click a topic to add it, click again to remove it.'));
+  const groups={}; Object.entries(KB.vocab).forEach(([cap,v])=>{(groups[v.group]=groups[v.group]||[]).push(cap);});
+  Object.entries(groups).forEach(([g,caps])=>{const fs=el('fieldset'); fs.append(el('legend','',g)); const box=el('div','chips');
+    caps.forEach(cap=>{const b=el('button','chip',KB.vocab[cap].chip); b.type='button'; b.dataset.cap=cap; b.addEventListener('click',()=>toggleNeed(cap)); box.append(b);});
     fs.append(box); f.append(fs);});
-  const act=el('div','actions'); const rs=el('button','small','Clear answers'); rs.type='reset';
-  const jp=el('button','small jump','Jump to ranking'); jp.type='button'; jp.addEventListener('click',()=>{const o=$('#adv-out'); o.scrollIntoView(); o.focus({preventScroll:true});});
-  jp.style.marginBottom='14px'; f.before(jp); act.append(rs); f.append(act);
-  f.addEventListener('change',renderAdvice); f.addEventListener('reset',()=>setTimeout(renderAdvice));}
-function renderAdvice(){ if(!KB) return; const a=advAnswers(); try{localStorage.setItem('prb.adv',JSON.stringify(a));}catch(e){}
-  const out=$('#adv-out'); out.replaceChildren(el('h2','','Ranking')); const need=needsFrom(KB,a);
-  const st=$('#adv-status');
-  if(!need.length){st.textContent=''; out.append(el('div','empty','Answer any question to rank the four codes against what their papers and documentation state.')); return;}
-  out.append(el('p','note','Your answers ask for: '+need.map(k=>KB.caps[k]).join('; ')+'.'));
-  const ranked=scoreCodes(KB,need), top=ranked[0].score, tie=ranked.filter(r=>r.score===top).length>1, ol=el('ol','rank');
-  const best=ranked.filter(r=>r.score===top);
-  st.textContent=(tie?'Tied best fit: ':'Best fit: ')+best.map(r=>r.code.name).join(' and ')+', '+best[0].rows.filter(x=>x.v==='yes').length+' of '+need.length+' requirements met.';
-  ranked.forEach(r=>{const li=el('li','rk'+(r.score===top?' top':'')); const h=el('div','rk-h'); h.append(el('b','',r.code.name));
-    if(r.score===top) h.append(el('span','tag',tie?'tied best fit':'best fit'));
-    h.append(el('span','score',r.rows.filter(x=>x.v==='yes').length+' of '+r.rows.length+' met')); li.append(h,el('div','tagline',r.code.tagline));
-    const gaps=r.rows.filter(x=>x.v!=='yes'); const gp=el('p','gaps');
-    if(gaps.length) gp.append(el('b','','Not fully met: '),document.createTextNode(gaps.map(x=>KB.caps[x.cap]+' ('+MK[x.v][1]+')').join('; ')+'.'));
-    else gp.textContent='Meets every requirement from your answers.';
-    li.append(gp);
-    [['yes','Met'],['partial','Partly met'],['no','Not met'],['none','Not documented in our sources']].forEach(([v,label])=>{const rows=r.rows.filter(x=>x.v===v); if(!rows.length) return;
-      li.append(el('h3','grp-h',label+' ('+rows.length+')')); const ul=el('ul','why');
-      rows.forEach(x=>{const row=el('li'); const m=el('span','mk '+x.v,MK[x.v][0]); m.setAttribute('aria-hidden','true'); const b=el('div');
-        const line=el('div'); const lab=el('span','',KB.caps[x.cap]+'. '); lab.style.fontWeight='500'; line.append(lab,document.createTextNode(x.claim?x.claim.t:'No statement in the sources gathered; check the official documentation.'));
-        b.append(line); if(x.claim) b.append(evidence(x.claim.s,x.claim.q)); if(x.claim&&x.claim.code) b.append(evidence(x.claim.code.s,x.claim.code.q)); row.append(m,b); ul.append(row);});
-      li.append(ul);});
-    if(r.code.board&&reports.length){const n=reports.filter(p=>p.status!=='resolved'&&(p.dbs||[]).includes(r.code.board)).length; if(n) li.append(el('p','note',n+' open rate report'+(n===1?'':'s')+' on this board concern '+r.code.board+'.'));}
-    ol.append(li);});
-  out.append(ol,el('p','note','Scoring per requirement: yes 2, partly 1, not documented 0, no −4 (only where a source says so).'));}
+  const rs=el('button','small','Clear'); rs.type='button'; rs.addEventListener('click',()=>{G={text:'',kw:'',add:[],off:[]}; ta.value=''; ki.value=''; renderAdvice();});
+  const act=el('div','actions'); act.append(rs); f.append(act);
+  const jp=el('button','small jump','Jump to results'); jp.type='button'; jp.addEventListener('click',()=>{const o=$('#adv-out'); o.scrollIntoView(); o.focus({preventScroll:true});});
+  jp.style.marginBottom='14px'; f.before(jp);
+  f.addEventListener('submit',e=>e.preventDefault());}
+function docLink(code){const l=code.links.find(([t])=>/doc/i.test(t))||code.links[0]; return l?link(l[1],l[0]):null;}
+function claimRow(name,cl){const li=el('li'); const v=cl?cl.v:'none'; const m=el('span','mk '+v,MK[v][0]); m.setAttribute('aria-hidden','true'); const b=el('div');
+  const line=el('div'); line.append(el('span','sr',MK[v][1]+': '),el('b','',name+'. '));
+  if(cl){line.append(document.createTextNode(cl.t)); b.append(line,evidence(cl.s,cl.q)); if(cl.code) b.append(evidence(cl.code.s,cl.code.q));}
+  else b.append(line);
+  li.append(m,b); return li;}
+function renderAdvice(){ if(!KB) return; saveGuide();
+  const need=guideNeeds(), det=detectNeeds(KB,G.text);
+  const nb=$('#adv-needs'); nb.replaceChildren();
+  if(!need.length) nb.append(el('p','hint','Nothing yet. Topics appear here as you type, or add them below.'));
+  need.forEach(x=>{const b=el('button','chip on'); b.type='button'; b.setAttribute('aria-label','Remove '+KB.vocab[x.cap].chip);
+    b.append(el('span','',KB.vocab[x.cap].chip)); b.append(el('span','from',x.hits.length?' from “'+x.hits.join('”, “')+'”':' added by you')); b.append(el('span','x',' ×'));
+    b.addEventListener('click',()=>toggleNeed(x.cap)); nb.append(b);});
+  const off=det.filter(x=>G.off.includes(x.cap)); if(off.length){const p=el('p','hint','Removed: '); off.forEach(x=>{const b=el('button','small',KB.vocab[x.cap].chip+' ↺'); b.type='button'; b.addEventListener('click',()=>toggleNeed(x.cap)); p.append(b,' ');}); nb.append(p);}
+  document.querySelectorAll('#adv-form .chip[data-cap]').forEach(b=>b.setAttribute('aria-pressed',String(need.some(x=>x.cap===b.dataset.cap))));
+  const kws=G.kw.split(',').map(s=>s.trim()).filter(Boolean);
+  const out=$('#adv-out'); out.replaceChildren(el('h2','','What the sources say'));
+  $('#adv-status').textContent=need.length+' topic'+(need.length===1?'':'s')+' found.';
+  if(!need.length&&!kws.length){out.append(el('div','empty','Describe your problem, or add a topic, to see what each code’s papers, documentation and source code state about it.')); return;}
+  out.append(el('p','note','Codes are listed alphabetically. This page does not rank them: which one suits you depends on your problem, and each statement opens to the passage it rests on. “Not documented” means our sources are silent, not that the code cannot do it.'));
+  byNeed(KB,need.map(x=>x.cap)).forEach(({cap,rows})=>{const s=el('section','need'); const h=el('h3','',KB.caps[cap]); s.append(h);
+    const ul=el('ul','why'); rows.forEach(({code,claim})=>{const li=claimRow(code.name,claim); if(!claim){const d=docLink(code); const n=el('div','note','No statement in our sources. '); if(d) n.append(d); li.lastChild.append(n);} ul.append(li);});
+    s.append(ul); out.append(s);});
+  if(kws.length){out.append(el('h2','sub','Other mentions of your keywords'));
+    kws.forEach(k=>{const s=el('section','need'); s.append(el('h3','','“'+k+'”')); const hits=findMentions(KB,k);
+      if(!hits.length) s.append(el('p','note','No fact, claim or quoted passage mentions it.'));
+      hits.forEach(({code,items})=>{const ul=el('ul','why'); items.forEach(it=>{const li=el('li'); const m=el('span','mk '+(it.v||'none'),it.v?MK[it.v][0]:'·'); m.setAttribute('aria-hidden','true'); const b=el('div');
+          const line=el('div'); line.append(el('b','',code.name+', '+it.label+'. '),document.createTextNode(it.text)); b.append(line,evidence(it.s,it.q)); if(it.code) b.append(evidence(it.code.s,it.code.q)); li.append(m,b); ul.append(li);}); s.append(ul);});
+      out.append(s);});}
+  if(reports.length){const rp=byName(KB.codes).filter(c=>c.board).map(c=>[c.name,reports.filter(p=>p.status!=='resolved'&&(p.dbs||[]).includes(c.board)).length]).filter(([,n])=>n);
+    if(rp.length) out.append(el('p','note','Open rate reports on this board: '+rp.map(([n,k])=>n+' '+k).join(', ')+'.'));}}
 function renderCodes(){ if(!KB) return; const caps=Object.keys(KB.caps);
   const lg=$('#mx-legend'); ['yes','partial','no','none'].forEach(v=>lg.append(mark(v,true)));
-  const t=$('#mx'); const th=el('thead'); const hr=el('tr'); hr.append(el('th','','Capability')); KB.codes.forEach(c=>{const x=el('th','',c.name); x.scope='col'; hr.append(x);}); th.append(hr); t.append(th);
+  const t=$('#mx'); const th=el('thead'); const hr=el('tr'); hr.append(el('th','','Capability')); byName(KB.codes).forEach(c=>{const x=el('th','',c.name); x.scope='col'; hr.append(x);}); th.append(hr); t.append(th);
   const tb=el('tbody'); caps.forEach(k=>{const tr=el('tr'); const h=el('th','',KB.caps[k]); h.scope='row'; tr.append(h);
-    KB.codes.forEach(c=>{const cl=c.claims.find(x=>x.cap===k); const td=el('td'); td.append(mark(cl?cl.v:'none',true)); if(cl) td.title=cl.t; tr.append(td);}); tb.append(tr);}); t.append(tb);
-  const box=$('#code-list'); KB.codes.forEach(c=>{const s=el('section','code'); s.setAttribute('aria-labelledby','code-'+c.id); const h=el('h2','',c.name); h.id='code-'+c.id; s.append(h,el('p','lead',c.tagline));
+    byName(KB.codes).forEach(c=>{const cl=c.claims.find(x=>x.cap===k); const td=el('td'); td.append(mark(cl?cl.v:'none',true)); if(cl) td.title=cl.t; tr.append(td);}); tb.append(tr);}); t.append(tb);
+  // Capability table: columns from the paper (2007 versions, "x" or blank) or from our own sourced entries (current versions).
+  const R=KB.captable; if(R){const box=$('#r07-table'); box.append(evidence(R.s,R.q)); const codes=byName(KB.codes);
+    R.sections.forEach(([name,rows])=>{const d=el('details','r07'); d.append(el('summary','',name+' ('+rows.length+')')); const t=el('table','mx'); const hr=el('tr'); hr.append(el('th','',name));
+      codes.forEach(c=>{const x=el('th','',c.name); x.append(el('span','sub',R.paper.includes(c.id)?'2007 table':'our sources')); x.scope='col'; hr.append(x);}); const th=el('thead'); th.append(hr); t.append(th); const tb=el('tbody'); const found=[];
+      rows.forEach(([lbl,cells])=>{const tr=el('tr'); const h=el('th','',lbl); h.scope='row'; tr.append(h); const pc=cells.split('|');
+        codes.forEach(c=>{const td=el('td'); const i=R.paper.indexOf(c.id);
+          if(i>=0){if(pc[i]==='x') td.append(mark('yes')); else if(pc[i]) td.textContent=pc[i];}
+          else{const e=(R.ev[c.id]||{})[name+'/'+lbl]; if(!e) td.append(mark('none')); else{if(e.d) td.textContent=e.d; else td.append(mark(e.v)); td.title=e.t; found.push([c.name+', '+lbl.replace(/^– /,''),e]);}}
+          tr.append(td);}); tb.append(tr);});
+      t.append(tb); const w=el('div','wide'); w.append(t); d.append(w);
+      if(found.length){const ev=el('details','ev'); ev.append(el('summary','','Sources for the '+found.length+' entries we answered')); const ul=el('ul','why'); found.forEach(([n,e])=>ul.append(claimRow(n,e))); ev.append(ul); d.append(ev);}
+      box.append(d);});}
+  const box=$('#code-list'); byName(KB.codes).forEach(c=>{const s=el('details','code'); s.id='code-'+c.id; const sm=el('summary'); const h=el('h2','',c.name); h.append(el('span','tg',c.tagline)); sm.append(h); s.append(sm);
     const ln=el('div','links'); c.links.forEach(([txt,href])=>ln.append(link(href,txt))); s.append(ln);
     const dl=el('dl','kv'); c.facts.forEach(([k,v,sid,q])=>{dl.append(el('dt','',k)); const dd=el('dd'); dd.append(el('div','',v),evidence(sid,q)); dl.append(dd);}); s.append(dl);
     s.append(el('h3','','What its sources state'));
@@ -1558,8 +4140,10 @@ function renderCodes(){ if(!KB) return; const caps=Object.keys(KB.caps);
       const line=el('div'); line.append(el('span','sr',MK[cl.v][1]+': '),el('span','lbl',KB.caps[k]+'. '),document.createTextNode(cl.t)); b.append(line,evidence(cl.s,cl.q)); if(cl.code) b.append(evidence(cl.code.s,cl.code.q)); li.append(m,b); ul.append(li);}); s.append(ul);
     const miss=caps.filter(k=>!c.claims.some(x=>x.cap===k)); if(miss.length) s.append(el('p','note','Not documented in our sources: '+miss.map(k=>KB.caps[k]).join('; ')+'.'));
     box.append(s);});
-  const tl=$('#tbd-list'); (KB.tbd||[]).forEach(([n,a])=>{const li=el('li'); li.append(el('b','',n),document.createTextNode(' — '+a)); tl.append(li);});
-  const sl=$('#src-list'); Object.values(KB.sources).forEach(S=>{const li=el('li'); li.append(document.createTextNode(S.cite+'. '),link(S.url,S.url.replace(/^https?:\/\//,''))); if(S.doi) li.append(document.createTextNode(' · doi:'+S.doi)); sl.append(li);});}
+  // Papers and documentation in the list; the many pinned source-code locations folded into one group after it.
+  const srcItem=S=>{const li=el('li'); li.append(document.createTextNode(S.cite+'. '),link(S.url,S.url.replace(/^https?:\/\//,''))); if(S.doi) li.append(document.createTextNode(' · doi:'+S.doi)); return li;};
+  const sl=$('#src-list'); const all=Object.values(KB.sources); all.filter(S=>S.kind!=='code').forEach(S=>sl.append(srcItem(S)));
+  const cs=all.filter(S=>S.kind==='code'); if(cs.length){const d=el('details','ev'); d.append(el('summary','','Source-code locations quoted ('+cs.length+')')); const ol=el('ol','srcs'); cs.forEach(S=>ol.append(srcItem(S))); d.append(ol); sl.after(d);}}
 if(KB){buildAdvisor(); renderAdvice(); renderCodes();}
 else{$('#adv-out').append(el('div','empty','The code knowledge base could not be read.'));}
 

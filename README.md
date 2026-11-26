@@ -13,14 +13,14 @@ Live page (shared store, login required to write): https://claude.ai/artifact/Vk
 
 ## Choosing a code
 
-Two tabs help modellers pick between **Meudon PDR, 3D-PDR, Cloudy and UCLCHEM**:
+Two tabs guide modellers who do not yet know **Meudon PDR, 3D-PDR, Cloudy and UCLCHEM**. They never rank the codes or name a "best" one.
 
-- **Choose a code**: guided questions (what the object is, 1D or 3D, steady state or time evolution, what you compare with, whether the code should compute the gas temperature, extras such as H₂ lines or cosmic-ray attenuation). The four codes are ranked live against the requirements those answers imply, and every reason opens to the quoted passage it rests on.
-- **Codes**: a capability matrix, then one section per code (version, licence, requirements, network, links to the official pages and repositories) and the full source list.
+- **Find a code**: describe your problem in your own words. The page picks out the topics it recognises (X-rays, time evolution, ices, 3D geometry, H₂ lines, …), shows them as chips you can remove, and offers topic chips to add if you are unsure of the words. For each topic it lists **every code in alphabetical order** with what its sources state, each statement opening to the quoted passage. An optional "extra keywords" field searches every fact, claim and quoted passage, including code (e.g. "Padovani", "PAH").
+- **Codes**: a capability matrix for reference (alphabetical columns), then one section per code (version, licence, requirements, network, links), the codes still to add, and the full source list.
 
-The rule behind both: **no claim without a source**. The knowledge base is the JSON block `#pdr-kb` in `index.html`. Each capability is `{cap, v: yes|partial|no, t: text, s: source id, q: verbatim quote}`, drawn only from arXiv papers, the codes' official documentation and their public repositories at pinned commits (retrieved 16 November 2026). A capability that the sources do not mention is left out and shown as "not documented"; it scores 0, while "no" (−4) is used only where a source says so. Scoring per requirement: yes 2, partly 1.
+The rule behind both: **no claim without a source**. The knowledge base is the JSON block `#pdr-kb` in `index.html`. Each capability is `{cap, v: yes|partial|no, t: text, s: source id, q: verbatim quote}`, drawn only from arXiv papers, the codes' official documentation and their source code at pinned versions; `code: {s, q}` adds a second quote from the code itself. Each source names its version: when a paper and newer code differ, both are recorded and neither is called wrong. A capability that the sources do not mention is shown as "not documented", which means the sources are silent, not that the code cannot do it. `vocab` holds the search terms behind each topic chip; it is search help, not a claim, so it has no source.
 
-To add a code or a capability: add the source to `sources`, add claims with the exact quoted passage, and run `node advisor.test.mjs` (knowledge-base integrity plus golden questions such as "H II region + spectrum → Cloudy").
+To add a code or a capability: add the source to `sources`, add claims with the exact quoted passage, add search terms to `vocab`, and run `node advisor.test.mjs` (knowledge-base integrity, keyword detection, alphabetical order with no score, keyword search).
 
 ## How it is built
 
@@ -33,5 +33,5 @@ Access rules declared with the page: everyone who can open it reads everything; 
 ## Files
 
 - `index.html`: the page, including the code knowledge base (`#pdr-kb`)
-- `advisor.test.mjs`: checks for the knowledge base and the ranking (`node advisor.test.mjs`)
+- `advisor.test.mjs`: checks for the knowledge base and the guide (`node advisor.test.mjs`)
 - `README.md`: this file
